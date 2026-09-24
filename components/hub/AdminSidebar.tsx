@@ -21,6 +21,7 @@ import {
   QrCode,
   Sparkles,
   Video,
+  Compass,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -38,7 +39,8 @@ const navItems = [
   { href: '/admin/leads', icon: UserPlus, label: 'Leads' },
   { href: '/admin/qr-generator', icon: QrCode, label: 'QR Generator' },
   { href: '/admin/marketing-inquiries', icon: Sparkles, label: 'Airbnb Inquiries' },
-  { href: '/admin/content-days', icon: Video, label: 'Content Days' }
+  { href: '/admin/content-days', icon: Video, label: 'Content Days' },
+  { href: '/admin/brand-strategy', icon: Compass, label: 'Brand Strategy' },
 ]
 
 export default function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
