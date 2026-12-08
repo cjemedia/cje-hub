@@ -8,17 +8,6 @@ import {
 } from '@/lib/portfolio-data'
 import ImpactMetric from './ImpactMetric'
 
-function initials(name: string) {
-  return name
-    .replace(/[^a-zA-Z ]/g, '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase()
-}
-
 export default function ProjectCard({ project }: { project: PortfolioProject }) {
   const primaryCategory = project.categories[0] ?? 'marketing'
   const cta = CATEGORY_CTAS[primaryCategory]
@@ -26,8 +15,8 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
 
   return (
     <article className="group flex flex-col bg-white border border-[#111111]/10 hover:border-[#111111]/30 transition-colors">
-      <div className="flex items-center justify-center py-10 bg-[#F5F0E8]">
-        {project.imageUrl ? (
+      {project.imageUrl ? (
+        <div className="flex items-center justify-center py-10 bg-[#F5F0E8]">
           <div className="relative h-36 w-36 rounded-full overflow-hidden bg-white">
             <Image
               src={project.imageUrl}
@@ -37,16 +26,8 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
               className="object-contain p-3"
             />
           </div>
-        ) : (
-          <div
-            className="flex h-36 w-36 items-center justify-center rounded-full bg-[#bfe5ef] font-display text-4xl tracking-wide text-[#111111]"
-            role="img"
-            aria-label={project.imageAlt}
-          >
-            {initials(project.name)}
-          </div>
-        )}
-      </div>
+        </div>
+      ) : null}
 
       <div className="flex flex-1 flex-col gap-3 p-6 sm:p-8">
         <p className="text-xs uppercase tracking-[0.2em] text-[#111111]/50">

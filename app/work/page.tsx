@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import PortfolioGrid from '@/components/revamp/PortfolioGrid'
-import { getPortfolioProjects } from '@/lib/portfolio'
 
 export const metadata: Metadata = {
   title: 'Selected Work | Ciara J. Evans',
@@ -12,10 +11,7 @@ export const metadata: Metadata = {
     'Marketing and brand strategy, event experiences, and speaking work by Ciara J. Evans and the CJE ecosystem.',
 }
 
-export const revalidate = 3600
-
-export default async function WorkPage() {
-  const projects = await getPortfolioProjects()
+export default function WorkPage() {
 
   return (
     <main className="min-h-screen bg-[#F5F0E8] font-body overflow-x-hidden">
@@ -29,25 +25,25 @@ export default async function WorkPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
             A look at the brands, experiences and conversations I&rsquo;ve had the opportunity to
-            bring to life, across marketing, event experiences, and speaking.
+            bring to life.
           </p>
         </div>
       </section>
 
       <section className="py-16 sm:py-24">
         <div className="section-max-width px-6">
-          <PortfolioGrid projects={projects} />
+          <PortfolioGrid />
         </div>
       </section>
 
       <section className="bg-[#bfe5ef] py-20">
         <div className="section-max-width px-6 text-center">
           <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
-            Your project could be next.
+            Ready to Build?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-[#111111]/70">
-            Building a brand, planning an experience, or booking a speaker. Let&rsquo;s make it
-            happen.
+            Whether you&rsquo;re building a brand, planning an experience or looking for your next
+            speaker, let&rsquo;s make it happen.
           </p>
           <Link
             href="/booking?inquiry=true"

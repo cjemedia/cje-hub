@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { CATEGORY_LABELS, type PortfolioCategory } from '@/lib/portfolio-data'
 
 interface Row {
@@ -64,29 +63,31 @@ export default function AdminPortfolioPage() {
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(async () => {
-    const supabase = createClient()
-    const { data, error } = await supabase
-      .from('portfolio_projects')
-      .select('*')
-      .order('sort_order', { ascending: true })
-    if (error) {
-      setMessage(
-        'Portfolio table not found yet. Run supabase/portfolio-projects-migration.sql in the Supabase SQL editor first.'
-      )
-    } else if (data) {
-      setRows(
-        data.map((r: Record<string, unknown>) => ({
-          ...EMPTY,
-          ...(r as Partial<Row>),
-          host: (r.host as string) ?? '',
-          location: (r.location as string) ?? '',
-          metric_value: (r.metric_value as string) ?? '',
-          metric_label: (r.metric_label as string) ?? '',
-          external_url: (r.external_url as string) ?? '',
-          image_url: (r.image_url as string) ?? '',
-          image_alt: (r.image_alt as string) ?? '',
-        }))
-      )
+    try {
+      const res = await fetch('/api/admin/portfolio')
+      const data = await res.json().catch(() => null)
+      if (!res.ok) {
+        setMessage(
+          data?.error ??
+            'Portfolio table not found yet. Run supabase/portfolio-projects-migration.sql in the Supabase SQL editor first.'
+        )
+      } else if (Array.isArray(data)) {
+        setRows(
+          data.map((r: Record<string, unknown>) => ({
+            ...EMPTY,
+            ...(r as Partial<Row>),
+            host: (r.host as string) ?? '',
+            location: (r.location as string) ?? '',
+            metric_value: (r.metric_value as string) ?? '',
+            metric_label: (r.metric_label as string) ?? '',
+            external_url: (r.external_url as string) ?? '',
+            image_url: (r.image_url as string) ?? '',
+            image_alt: (r.image_alt as string) ?? '',
+          }))
+        )
+      }
+    } catch {
+      setMessage('Failed to load projects.')
     }
     setLoading(false)
   }, [])
@@ -107,23 +108,24 @@ export default function AdminPortfolioPage() {
     }))
 
   const uploadImage = async (file: File) => {
-    const supabase = createClient()
-    const ext = file.name.split('.').pop() ?? 'png'
-    const path = `portfolio/${form.slug || slugify(form.name) || 'project'}-${Date.now()}.${ext}`
-    const { error } = await supabase.storage.from('event-images').upload(path, file, {
-      upsert: true,
-    })
-    if (error) {
-      setMessage(`Image upload failed: ${error.message}. Paste an image URL instead.`)
-      return
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('slug', form.slug || slugify(form.name) || 'project')
+    try {
+      const res = await fetch('/api/admin/portfolio/upload', { method: 'POST', body: formData })
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.url) {
+        setMessage(`Image upload failed: ${data?.error ?? 'unknown error'}. Paste an image URL instead.`)
+        return
+      }
+      set('image_url', data.url)
+      setMessage('Image uploaded. Save the project to publish it.')
+    } catch {
+      setMessage('Image upload failed. Paste an image URL instead.')
     }
-    const { data } = supabase.storage.from('event-images').getPublicUrl(path)
-    set('image_url', data.publicUrl)
-    setMessage('Image uploaded. Save the project to publish it.')
   }
 
   const save = async () => {
-    const supabase = createClient()
     const payload = {
       slug: form.slug || slugify(form.name),
       name: form.name,
@@ -143,14 +145,20 @@ export default function AdminPortfolioPage() {
       featured_result: form.featured_result,
       sort_order: Number(form.sort_order) || 0,
       status: form.status,
-      updated_at: new Date().toISOString(),
     }
-    const query = editing
-      ? supabase.from('portfolio_projects').update(payload).eq('id', editing)
-      : supabase.from('portfolio_projects').insert(payload)
-    const { error } = await query
-    if (error) {
-      setMessage(`Save failed: ${error.message}`)
+    try {
+      const res = await fetch('/api/admin/portfolio', {
+        method: editing ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editing ? { ...payload, id: editing } : payload),
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok) {
+        setMessage(`Save failed: ${data?.error ?? 'unknown error'}`)
+        return
+      }
+    } catch {
+      setMessage('Save failed.')
       return
     }
     setMessage(editing ? 'Project updated.' : 'Project added.')
@@ -161,9 +169,15 @@ export default function AdminPortfolioPage() {
 
   const remove = async (row: Row) => {
     if (!row.id) return
-    const supabase = createClient()
-    const { error } = await supabase.from('portfolio_projects').delete().eq('id', row.id)
-    setMessage(error ? `Delete failed: ${error.message}` : 'Project deleted.')
+    try {
+      const res = await fetch(`/api/admin/portfolio?id=${encodeURIComponent(row.id)}`, {
+        method: 'DELETE',
+      })
+      const data = await res.json().catch(() => null)
+      setMessage(res.ok ? 'Project deleted.' : `Delete failed: ${data?.error ?? 'unknown error'}`)
+    } catch {
+      setMessage('Delete failed.')
+    }
     load()
   }
 
@@ -215,7 +229,7 @@ export default function AdminPortfolioPage() {
               </div>
             </fieldset>
             <div>
-              <label className={labelClass} htmlFor="p-role">Ciara&rsquo;s role</label>
+              <label className={labelClass} htmlFor="p-role">Ciara J.&rsquo;s role</label>
               <input id="p-role" className={inputClass} value={form.role} onChange={(e) => set('role', e.target.value)} />
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -307,7 +321,7 @@ export default function AdminPortfolioPage() {
               </div>
             </div>
             <div className="flex gap-3 pt-2">
-              <button onClick={save} className="rounded-lg bg-accent px-6 py-3 font-semibold text-dark">
+              <button onClick={save} className="btn-dashboard">
                 {editing ? 'Save changes' : 'Add project'}
               </button>
               {editing ? (
@@ -346,7 +360,7 @@ export default function AdminPortfolioPage() {
                     </div>
                     <div className="flex gap-2">
                       <button
-                        className="rounded-lg border border-white/20 px-3 py-1.5 text-sm text-white"
+                        className="btn-dashboard px-3 py-1.5 text-sm"
                         onClick={() => {
                           setForm(row)
                           setEditing(row.id ?? null)

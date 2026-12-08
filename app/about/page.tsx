@@ -8,32 +8,32 @@ import Footer from '@/components/Footer'
 export const metadata: Metadata = {
   title: 'About | Ciara J. Evans',
   description:
-    'Ciara J. Evans is a Houston-based marketing strategist, speaker, creative entrepreneur and founder of CJE Media, CJE Experiences and The Branding Lab.',
+    'Ciara J. Evans is a marketing strategist, speaker, creative entrepreneur, storyteller and founder.',
 }
 
 const VENTURES = [
   {
     name: 'CJE Media',
-    copy: 'A storytelling-driven marketing agency for brand strategy, content, social media and website strategy.',
+    copy: 'Marketing, branding and creative strategy.',
     href: '/branding',
     cta: 'Build Your Brand',
   },
   {
     name: 'CJE Experiences',
-    copy: 'Event experience curation coordinating vendors, partners, sponsorships and attendee communications for brand events.',
+    copy: 'Experiential marketing, event curation, production and hosting.',
     href: '/experiences',
     cta: 'Create an Experience',
   },
   {
     name: 'The Branding Lab',
-    copy: 'An interactive branding education community where creatives build their brand through seven guided experiments.',
+    copy: 'Marketing and branding education, membership and interactive brand-building tools.',
     href: 'https://lab.ciarajevans.com',
     cta: 'Explore The Lab',
     external: true,
   },
   {
     name: 'CTRL. ALT. CREATE.',
-    copy: 'A creative community co-founded with Alex for catalysts, creatives and emerging entrepreneurs.',
+    copy: 'A co-founded creative community and experiential initiative.',
     href: '/partnerships',
     cta: 'Partner With Us',
   },
@@ -68,21 +68,9 @@ export default function AboutPage() {
             </div>
             <div className="space-y-5 text-lg leading-relaxed text-[#111111]/80">
               <p>
-                Ciara J. Evans is a Houston-based marketing strategist, creative entrepreneur,
-                speaker, event experience curator and content creator. Her personal brand is the
-                umbrella connecting her businesses, professional services, educational resources and
-                creative partnerships.
-              </p>
-              <p>
-                She founded CJE Media, CJE Experiences and The Branding Lab, co-founded CTRL. ALT.
-                CREATE., and serves as a regional admissions counselor for Morgan State University.
-                Across every venture, the work sits at the intersection of creativity, strategy,
-                storytelling, community and experiences.
-              </p>
-              <p>
-                With more than a decade of public speaking and years of admissions and brand work,
-                Ciara helps brands get seen, rooms get remembered, and people turn their ideas into
-                action.
+                Ciara J. Evans is a marketing strategist, speaker, creative entrepreneur,
+                storyteller and founder. Her personal brand serves as the umbrella connecting her
+                businesses, professional services, educational resources and creative partnerships.
               </p>
               <blockquote className="border-l-4 border-[#81D8D0] py-2 pl-6 font-display text-2xl uppercase tracking-wide text-[#111111]">
                 Where creativity meets strategy.
@@ -101,7 +89,7 @@ export default function AboutPage() {
       <section className="bg-white py-16 sm:py-24">
         <div className="section-max-width px-6">
           <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
-            The world she&rsquo;s building
+            The World of CJE
           </h2>
           <div className="mt-12 grid gap-8 sm:grid-cols-2">
             {VENTURES.map((venture) => (

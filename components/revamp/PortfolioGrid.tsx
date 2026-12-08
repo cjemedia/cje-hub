@@ -1,11 +1,12 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   CATEGORY_LABELS,
   type PortfolioCategory,
   type PortfolioProject,
 } from '@/lib/portfolio-data'
+import { getPortfolioProjects } from '@/lib/portfolio'
 import ProjectCard from './ProjectCard'
 
 type Filter = 'all' | PortfolioCategory
@@ -17,8 +18,16 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'speaking', label: CATEGORY_LABELS.speaking },
 ]
 
-export default function PortfolioGrid({ projects }: { projects: PortfolioProject[] }) {
+export default function PortfolioGrid() {
+  const [projects, setProjects] = useState<PortfolioProject[]>([])
+  const [loaded, setLoaded] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
+
+  useEffect(() => {
+    getPortfolioProjects()
+      .then(setProjects)
+      .finally(() => setLoaded(true))
+  }, [])
 
   const visible = useMemo(
     () =>
@@ -27,6 +36,8 @@ export default function PortfolioGrid({ projects }: { projects: PortfolioProject
         : projects.filter((p) => p.categories.includes(filter)),
     [filter, projects]
   )
+
+  if (!loaded || projects.length === 0) return null
 
   return (
     <div>
@@ -48,15 +59,13 @@ export default function PortfolioGrid({ projects }: { projects: PortfolioProject
         ))}
       </div>
 
-      {visible.length === 0 ? (
-        <p className="text-[#111111]/60">No projects in this category yet.</p>
-      ) : (
+      {visible.length > 0 ? (
         <div className="grid gap-8 md:grid-cols-2">
           {visible.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
-      )}
+      ) : null}
     </div>
   )
 }

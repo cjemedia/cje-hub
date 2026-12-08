@@ -3,11 +3,9 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import ProjectCard from '@/components/revamp/ProjectCard'
+import SelectedWork from '@/components/revamp/SelectedWork'
+import CredibilityStrip from '@/components/revamp/CredibilityStrip'
 import UpcomingExperiences from '@/components/revamp/UpcomingExperiences'
-import { getPortfolioProjects } from '@/lib/portfolio'
-
-export const revalidate = 3600
 
 const PATHWAYS = [
   {
@@ -37,37 +35,9 @@ const PATHWAYS = [
   },
 ]
 
-// Approved collaboration names from the revamp brief. Logo artwork is supplied
-// by Ciara; until then these render as editorial wordmarks, never as
-// fabricated logos. See REVAMP_NOTES.md for the missing-asset list.
-const COLLABORATIONS = [
-  'Southern Belle Beach Venue',
-  "Girls' Girls The Brand",
-  'Tight Squeeze Acai Bar',
-  'Collective Realty Co.',
-  'Aston Martin Houston',
-  'BMW',
-  'NFL Hall of Fame',
-]
+const CONTENT_SERIES = ['Marketing Mondays', 'Cool Girls Have Cool Jobs', 'Lifestyle Diaries']
 
-const CONTENT_SERIES = [
-  {
-    name: 'Marketing Mondays',
-    copy: 'Weekly marketing gems you can actually use, straight from the strategist.',
-  },
-  {
-    name: 'Cool Girls Have Cool Jobs',
-    copy: 'Career conversations with women building work that looks like them.',
-  },
-  {
-    name: 'Lifestyle Diaries',
-    copy: 'The behind-the-scenes of building brands, events, and a life on purpose.',
-  },
-]
-
-export default async function Home() {
-  const projects = await getPortfolioProjects()
-  const featured = projects.filter((p) => p.featuredOnHome)
+export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#F5F0E8] font-body overflow-x-hidden">
@@ -119,21 +89,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* BRAND CREDIBILITY */}
-      <section aria-label="Selected collaborations" className="border-b border-[#111111]/10 bg-[#F5F0E8] py-10">
-        <div className="section-max-width px-6">
-          <p className="mb-6 text-center text-xs uppercase tracking-[0.3em] text-[#111111]/50">
-            Brands, rooms, and stages
-          </p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {COLLABORATIONS.map((name) => (
-              <li key={name} className="font-display text-lg uppercase tracking-wide text-[#111111]/60">
-                {name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* BRAND CREDIBILITY: renders only when real logo assets exist in portfolio data */}
+      <CredibilityStrip />
 
       {/* THE WORLD OF CJE */}
       <section className="bg-[#F5F0E8] py-20 sm:py-28">
@@ -188,11 +145,6 @@ export default async function Home() {
                   speaker and founder who brings ideas to life through strategy, storytelling and
                   experiences.
                 </p>
-                <p>
-                  As the umbrella behind CJE Media, CJE Experiences, The Branding Lab and CTRL. ALT.
-                  CREATE., she builds brands that get seen, rooms people remember, and spaces where
-                  creatives turn ideas into action.
-                </p>
               </div>
               <Link
                 href="/about"
@@ -206,31 +158,7 @@ export default async function Home() {
       </section>
 
       {/* SELECTED WORK */}
-      <section className="bg-[#F5F0E8] py-20 sm:py-28">
-        <div className="section-max-width px-6">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">Selected Work</p>
-          <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
-            Good work speaks for itself.
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-[#111111]/70">
-            A look at the brands, experiences and conversations I&rsquo;ve had the opportunity to
-            bring to life.
-          </p>
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
-            {featured.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-          <div className="mt-12">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
-            >
-              Explore My Work <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <SelectedWork />
 
       {/* UPCOMING EXPERIENCES */}
       <UpcomingExperiences />
@@ -239,23 +167,19 @@ export default async function Home() {
       <section className="bg-white py-20 sm:py-28">
         <div className="section-max-width px-6">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">Stay Connected</p>
-          <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
-            The conversation continues.
-          </h2>
           <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {CONTENT_SERIES.map((series) => (
-              <article key={series.name} className="border border-[#111111]/10 p-8">
+            {CONTENT_SERIES.map((name) => (
+              <article key={name} className="border border-[#111111]/10 p-8">
                 <h3 className="font-display text-2xl uppercase tracking-wide text-[#111111]">
-                  {series.name}
+                  {name}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#111111]/70">{series.copy}</p>
                 <a
                   href="https://instagram.com/ciaraj.media"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#111111] underline decoration-[#81D8D0] decoration-2 underline-offset-4 hover:decoration-[#111111]"
                 >
-                  Watch on Instagram <ArrowRight size={16} aria-hidden />
+                  Instagram <ArrowRight size={16} aria-hidden />
                 </a>
               </article>
             ))}

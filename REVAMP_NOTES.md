@@ -27,7 +27,9 @@ No legacy pages were deleted.
 - **Typography**: Antonio (headlines) + Montserrat (body) loaded via `next/font`,
   scoped to revamp pages via `font-display` / `font-body`. Portal screens keep Inter.
 - **Portfolio data layer (`lib/portfolio.ts` + `lib/portfolio-data.ts`)**: reads published rows from the new
-  `portfolio_projects` table; falls back to the approved seed until the migration runs.
+  `portfolio_projects` table with the browser client via the `fetchAllRows` helper. No seed fallback:
+  an empty or missing table renders nothing. Admin reads/writes go through `/api/admin/portfolio`
+  (service role client after the shared admin auth check); uploads use `/api/admin/portfolio/upload`.
 - **Migration (`supabase/portfolio-projects-migration.sql`)**: creates
   `portfolio_projects` with RLS (public read of published rows, admin-only writes via
   `public.is_admin()`), seeds the ten approved projects. Safe to re-run.
@@ -40,8 +42,8 @@ No legacy pages were deleted.
 
 ## Missing assets (needed before production publish)
 
-Client logos and official flyers were not in the repo. Cards currently render a
-branded monogram placeholder in the circular frame. Upload the real assets in
+Client logos and official flyers were not in the repo. Cards render no image
+block until a real asset is uploaded. Upload the real assets in
 Admin → Portfolio (or drop files in `public/images/portfolio/` and set the URL):
 
 - Logos: Southern Belle Beach Venue, Girls' Girls The Brand, Tight Squeeze Acai Bar,
@@ -49,7 +51,7 @@ Admin → Portfolio (or drop files in `public/images/portfolio/` and set the URL
 - Flyers: Houston Holiday Pilates Experience, Breathe & Bloom, Aligning with Purpose,
   Branding & Social Media Audit Workshop, Ladies in Business
 - Credibility-strip logo artwork (brief references logos attached to an email;
-  the strip currently uses text wordmarks of the approved names)
+  the strip renders only when logo assets exist in portfolio data, otherwise nothing)
 
 ## Decisions still needed from Ciara
 

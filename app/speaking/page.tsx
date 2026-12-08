@@ -3,16 +3,13 @@ import Link from 'next/link'
 import { ArrowRight, MessageSquare, Mic, Presentation, Radio, Users } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import ProjectCard from '@/components/revamp/ProjectCard'
-import { getPortfolioProjects } from '@/lib/portfolio'
+import CategoryProjects from '@/components/revamp/CategoryProjects'
 
 export const metadata: Metadata = {
   title: 'Speaking & Hosting | Ciara J. Evans',
   description:
     'Keynote speaking, event emceeing, panel moderation and workshop facilitation by Ciara J. Evans.',
 }
-
-export const revalidate = 3600
 
 const FORMATS = [
   { icon: Mic, title: 'Keynote Speaker', copy: 'Inspiring opening or closing addresses that set the tone for your event.' },
@@ -26,7 +23,6 @@ const FORMATS = [
 const KEYNOTES = [
   {
     title: 'Beyond the Brand: Turning Identity Into Community, Experiences, and Revenue',
-    copy: 'Ciara\'s signature talk on building a brand people belong to, not just buy from.',
   },
   {
     title: 'The Power of Purpose: Finding Direction When Life Feels Uncertain',
@@ -50,9 +46,7 @@ const KEYNOTES = [
   },
 ]
 
-export default async function SpeakingPage() {
-  const projects = await getPortfolioProjects()
-  const speaking = projects.filter((p) => p.categories.includes('speaking'))
+export default function SpeakingPage() {
 
   return (
     <main className="min-h-screen bg-[#F5F0E8] font-body overflow-x-hidden">
@@ -108,9 +102,11 @@ export default async function SpeakingPage() {
                 <h3 className="font-display text-2xl uppercase tracking-wide text-[#111111]">
                   {keynote.title}
                 </h3>
-                <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#111111]/70">
-                  {keynote.copy}
-                </p>
+                {'copy' in keynote && keynote.copy ? (
+                  <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#111111]/70">
+                    {keynote.copy}
+                  </p>
+                ) : null}
               </article>
             ))}
           </div>
@@ -122,10 +118,8 @@ export default async function SpeakingPage() {
           <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
             Stages she&rsquo;s graced
           </h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {speaking.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+          <div className="mt-12">
+            <CategoryProjects category="speaking" />
           </div>
         </div>
       </section>

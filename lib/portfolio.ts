@@ -1,9 +1,6 @@
-import { createClient } from '@/lib/supabase/server'
-import {
-  PORTFOLIO_SEED,
-  type PortfolioCategory,
-  type PortfolioProject,
-} from '@/lib/portfolio-data'
+import { createClient } from '@/lib/supabase/client'
+import { fetchAllRows } from '@/lib/supabase/fetch-all-rows'
+import type { PortfolioCategory, PortfolioProject } from '@/lib/portfolio-data'
 
 export * from '@/lib/portfolio-data'
 
@@ -53,21 +50,23 @@ function rowToProject(row: PortfolioRow): PortfolioProject {
 }
 
 /**
- * Published portfolio projects. Reads the admin-managed `portfolio_projects`
- * table when it exists; falls back to the approved seed so the site renders
- * before the migration is applied. Never throws.
+ * Published portfolio projects, read with the browser client (client-facing
+ * read standard). Returns an empty list when the table is missing or empty;
+ * callers render nothing for an empty list. Never throws.
  */
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
   try {
-    const supabase = await createClient()
-    const { data, error } = await supabase
-      .from('portfolio_projects')
-      .select('*')
-      .eq('status', 'published')
-      .order('sort_order', { ascending: true })
-    if (error || !data || data.length === 0) return PORTFOLIO_SEED
-    return (data as PortfolioRow[]).map(rowToProject)
+    const supabase = createClient()
+    const rows = await fetchAllRows<PortfolioRow>((from, to) =>
+      supabase
+        .from('portfolio_projects')
+        .select('*')
+        .eq('status', 'published')
+        .order('sort_order', { ascending: true })
+        .range(from, to)
+    )
+    return rows.map(rowToProject)
   } catch {
-    return PORTFOLIO_SEED
+    return []
   }
 }
