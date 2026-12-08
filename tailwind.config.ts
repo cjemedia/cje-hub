@@ -23,9 +23,14 @@ const config: Config = {
           lighter: "#2A2A2A", // Even lighter for hover states
         },
         accent: "#81D8D0", // Tiffany Blue - keeping as accent
+        cream: "#F5F0E8", // Warm cream (revamp)
+        "tiffany-soft": "#bfe5ef", // Pale Tiffany blue (revamp portfolio sections)
+        ink: "#111111", // Revamp black
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
+        display: ["var(--font-antonio)", "Antonio", "sans-serif"],
+        body: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
       },
       fontSize: {
         h1: "72px",

@@ -33,6 +33,7 @@ const navItems = [
   { href: '/admin/clients', icon: Users, label: 'Clients' },
   { href: '/admin/bookings', icon: Calendar, label: 'Bookings' },
   { href: '/admin/projects', icon: FolderKanban, label: 'Projects' },
+  { href: '/admin/portfolio', icon: Sparkles, label: 'Portfolio' },
   { href: '/admin/messages', icon: MessageSquare, label: 'Messages' },
   { href: '/admin/invoices', icon: Receipt, label: 'Invoices' },
   { href: '/admin/events', icon: CalendarCheck, label: 'Events' },

@@ -26,10 +26,11 @@ export default function Navigation() {
 
   const navItems: NavItem[] = [
     { href: '/', label: 'Home' },
-    { href: '/events', label: 'Events' },
-    { href: '/coaching', label: 'Coaching' },
-    { href: '/tools', label: 'Tools' },
-    { href: '/branding', label: 'Branding' },
+    { href: '/about', label: 'About' },
+    { href: '/branding', label: 'CJE Media' },
+    { href: '/experiences', label: 'CJE Experiences' },
+    { href: '/speaking', label: 'Speaking' },
+    { href: 'https://lab.ciarajevans.com', label: 'The Branding Lab', external: true },
     { href: '/partnerships', label: 'Partnerships' },
   ]
 
@@ -76,10 +77,10 @@ export default function Navigation() {
               Client Portal
             </Link>
             <Link
-              href="/booking?type=speaking"
+              href="/booking?inquiry=true"
               className="bg-accent text-dark px-6 py-2.5 rounded-lg text-sm font-semibold shadow-lg hover:opacity-90 transition-all h-[44px] min-h-[44px] min-w-[140px] flex items-center justify-center whitespace-nowrap box-border"
             >
-              Book Ciara J.
+              Let&rsquo;s Work Together
             </Link>
           </div>
 
@@ -124,11 +125,11 @@ export default function Navigation() {
                 Client Portal
               </Link>
               <Link
-                href="/booking?type=speaking"
+                href="/booking?inquiry=true"
                 onClick={() => setIsOpen(false)}
                 className="block bg-accent text-dark px-4 py-2.5 rounded-lg text-sm font-semibold text-center mt-4"
               >
-                Book Ciara J.
+                Let&rsquo;s Work Together
               </Link>
             </div>
           </motion.div>

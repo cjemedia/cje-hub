@@ -29,6 +29,7 @@ function BookingContent() {
   const searchParams = useSearchParams()
   const typeParam = searchParams.get('type')
   const inquiryParam = searchParams.get('inquiry')
+  const projectParam = searchParams.get('project')
   const initialType = useMemo(() => {
     if (typeParam && inquiryTypes[typeParam]) {
       return inquiryTypes[typeParam]
@@ -47,7 +48,7 @@ function BookingContent() {
     email: '',
     phone: '',
     company: '',
-    notes: '',
+    notes: projectParam ? `I'm inquiring about work like: ${projectParam}. ` : '',
   })
   const [subscribe, setSubscribe] = useState(false)
   const [honeypot, setHoneypot] = useState('')
