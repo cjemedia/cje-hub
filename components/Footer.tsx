@@ -38,34 +38,52 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/events"
+                  href="/about"
                   className="text-white/70 hover:text-accent transition-colors text-sm"
                 >
-                  Events
+                  About
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/coaching"
+                  href="/branding"
                   className="text-white/70 hover:text-accent transition-colors text-sm"
                 >
-                  Coaching
+                  CJE Media
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/booking"
+                  href="/experiences"
                   className="text-white/70 hover:text-accent transition-colors text-sm"
                 >
-                  Book a Call
+                  CJE Experiences
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/business-resources"
+                  href="/speaking"
                   className="text-white/70 hover:text-accent transition-colors text-sm"
                 >
-                  B.Y.O.B.
+                  Speaking
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://lab.ciarajevans.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                >
+                  The Branding Lab
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/partnerships"
+                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                >
+                  Partnerships
                 </Link>
               </li>
               <li>
@@ -145,7 +163,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-white/50 flex flex-col md:flex-row items-center justify-center gap-3">
-          <p>© {currentYear} The CJE Experience. All rights reserved.</p>
+          <p>{`© ${currentYear} The CJE Experience. All rights reserved.`}</p>
           <Link
             href="/privacy"
             className="text-white/70 hover:text-accent transition-colors"
