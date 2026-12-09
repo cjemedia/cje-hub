@@ -46,7 +46,7 @@ Client logos and official flyers were not in the repo. Cards render no image
 block until a real asset is uploaded. Upload the real assets in
 Admin → Portfolio (or drop files in `public/images/portfolio/` and set the URL):
 
-- Logos: Southern Belle Beach Venue, Girls' Girls The Brand, Tight Squeeze Acai Bar,
+- Logos: Southern Belle Beach Venue, Girl's Girls The Brand, Tight Squeeze Acai Bar,
   Collective Realty Co., NFL Hall of Fame College & Career Event
 - Flyers: Houston Holiday Pilates Experience, Breathe & Bloom, Aligning with Purpose,
   Branding & Social Media Audit Workshop, Ladies in Business
@@ -59,7 +59,7 @@ Admin → Portfolio (or drop files in `public/images/portfolio/` and set the URL
    elsewhere. Both are in the patch. Confirm the official swatch(es).
 2. **Typography**: brief says Antonio + Montserrat; older project instructions say
    Playfair Display. Patch follows the brief. Confirm font licensing.
-3. **Metrics**: Southern Belle (3 tour bookings in one week) and Girls' Girls
+3. **Metrics**: Southern Belle (3 tour bookings in one week) and Girl's Girls
    (~233% growth) are treated as approved per the brief. Confirm before publish.
 4. **Legacy routes kept, not deleted**: `/coaching` (Purpose Accelerator vs Branding
    Lab decision), `/tools`, `/events` (now overlaps `/speaking`; consider redirecting

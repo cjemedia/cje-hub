@@ -16,6 +16,7 @@ interface Row {
   metric_label: string
   metric_approximate: boolean
   external_url: string
+  instagram_url: string
   image_url: string
   image_alt: string
   image_kind: 'logo' | 'flyer'
@@ -37,6 +38,7 @@ const EMPTY: Row = {
   metric_label: '',
   metric_approximate: false,
   external_url: '',
+  instagram_url: '',
   image_url: '',
   image_alt: '',
   image_kind: 'logo',
@@ -81,6 +83,7 @@ export default function AdminPortfolioPage() {
             metric_value: (r.metric_value as string) ?? '',
             metric_label: (r.metric_label as string) ?? '',
             external_url: (r.external_url as string) ?? '',
+            instagram_url: (r.instagram_url as string) ?? '',
             image_url: (r.image_url as string) ?? '',
             image_alt: (r.image_alt as string) ?? '',
           }))
@@ -138,6 +141,7 @@ export default function AdminPortfolioPage() {
       metric_label: form.metric_label || null,
       metric_approximate: form.metric_approximate,
       external_url: form.external_url || null,
+      instagram_url: form.instagram_url || null,
       image_url: form.image_url || null,
       image_alt: form.image_alt || form.name,
       image_kind: form.image_kind,
@@ -263,6 +267,10 @@ export default function AdminPortfolioPage() {
             <div>
               <label className={labelClass} htmlFor="p-url">External website link (optional)</label>
               <input id="p-url" className={inputClass} value={form.external_url} onChange={(e) => set('external_url', e.target.value)} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="p-instagram">Instagram URL (optional)</label>
+              <input id="p-instagram" className={inputClass} value={form.instagram_url} onChange={(e) => set('instagram_url', e.target.value)} />
             </div>
             <div>
               <label className={labelClass} htmlFor="p-image">Logo or flyer image</label>

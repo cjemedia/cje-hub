@@ -35,6 +35,7 @@ function sanitizePayload(body: Record<string, unknown>) {
     metric_label: nullableText(body.metric_label, 300),
     metric_approximate: body.metric_approximate === true,
     external_url: nullableText(body.external_url, 500),
+    instagram_url: nullableText(body.instagram_url, 500),
     image_url: nullableText(body.image_url, 1000),
     image_alt: text(body.image_alt, 300) || name,
     image_kind: IMAGE_KINDS.includes(body.image_kind as string) ? (body.image_kind as string) : 'logo',

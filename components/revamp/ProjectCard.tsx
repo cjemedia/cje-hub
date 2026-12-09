@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Instagram } from 'lucide-react'
 import {
   CATEGORY_CTAS,
   CATEGORY_LABELS,
@@ -64,6 +64,16 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
               className="inline-flex items-center gap-1 text-sm font-medium text-[#111111]/60 hover:text-[#111111]"
             >
               Visit site <ArrowUpRight size={14} aria-hidden />
+            </a>
+          ) : null}
+          {project.instagramUrl ? (
+            <a
+              href={project.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#111111]/60 hover:text-[#111111]"
+            >
+              <Instagram size={14} aria-hidden /> Instagram
             </a>
           ) : null}
         </div>

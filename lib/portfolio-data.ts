@@ -28,6 +28,7 @@ export interface PortfolioProject {
   description: string
   metric?: PortfolioMetric
   externalUrl?: string
+  instagramUrl?: string
   imageUrl?: string
   imageAlt: string
   imageKind: 'logo' | 'flyer'

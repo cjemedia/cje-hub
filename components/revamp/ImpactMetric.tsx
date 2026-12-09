@@ -21,8 +21,7 @@ export default function ImpactMetric({
           tone === 'dark' ? 'text-[#111111]/70' : 'text-white/70'
         }`}
       >
-        {metric.approximate ? 'Approximate. ' : ''}
-        {metric.label}
+        {metric.approximate ? `Approximate. ${metric.label}` : metric.label}
       </span>
     </div>
   )

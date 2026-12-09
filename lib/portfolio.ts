@@ -16,6 +16,7 @@ interface PortfolioRow {
   metric_label: string | null
   metric_approximate: boolean | null
   external_url: string | null
+  instagram_url: string | null
   image_url: string | null
   image_alt: string | null
   image_kind: string | null
@@ -40,6 +41,7 @@ function rowToProject(row: PortfolioRow): PortfolioProject {
         ? { value: row.metric_value, label: row.metric_label, approximate: !!row.metric_approximate }
         : undefined,
     externalUrl: row.external_url ?? undefined,
+    instagramUrl: row.instagram_url ?? undefined,
     imageUrl: row.image_url ?? undefined,
     imageAlt: row.image_alt ?? row.name,
     imageKind: row.image_kind === 'flyer' ? 'flyer' : 'logo',
