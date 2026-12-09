@@ -7,19 +7,18 @@ import { createClient } from '@/lib/supabase/client'
 import { ArrowLeft, Calendar, Clock, User, Mail, FileText } from 'lucide-react'
 
 const inquiryTypeLabels: Record<string, string> = {
-  existing_project: 'Existing Project',
+  existing_client: "I'm an Existing Client",
   speaking: 'Speaking Engagement',
   workshop: 'Workshop / Training',
   hosting: 'Event Hosting / Emcee',
-  coaching: '1:1 Coaching',
-  accelerator: 'Purpose Accelerator Cohort',
-  scholarship: 'Your Scholarship Era Course',
+  experience_curation: 'Experience Curation',
   website: 'Custom Website',
-  portal: 'Client Portal',
-  tools: 'Business Tools',
   brand: 'Brand Identity Consulting',
   creative: 'Creative Direction',
+  lead_generation: 'Lead Generation Campaigns',
+  partnerships: 'Brand Partnerships',
   organization: 'Organization / Corporate Inquiry',
+  coaching: '1:1 Coaching',
 }
 
 const timeSlots = [

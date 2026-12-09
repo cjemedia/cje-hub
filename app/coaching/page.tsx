@@ -149,7 +149,7 @@ export default function ProgramsPage() {
                   ))}
                 </ul>
               </div>
-              <Button href="/booking?type=scholarship&inquiry=true" variant="outline" size="md">
+              <Button href="/booking?type=coaching&inquiry=true" variant="outline" size="md">
                 Join Waitlist
               </Button>
             </motion.div>
@@ -246,7 +246,7 @@ export default function ProgramsPage() {
                 </ul>
               </div>
             </div>
-            <Button href="/booking?type=accelerator&inquiry=true" size="lg" className="btn-primary w-full md:w-auto">
+            <Button href="/booking?type=coaching&inquiry=true" size="lg" className="btn-primary w-full md:w-auto">
               <span>Join Waitlist</span>
               <ArrowRight className="ml-2" size={20} />
             </Button>

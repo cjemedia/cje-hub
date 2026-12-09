@@ -9,19 +9,28 @@ import { StatusBadge } from '@/components/StatusBadge'
 import { Calendar, Clock, Info, Plus } from 'lucide-react'
 
 const inquiryTypeLabels: Record<string, string> = {
+  existing_client: "I'm an Existing Client",
   speaking: 'Speaking Engagement',
   workshop: 'Workshop / Training',
   hosting: 'Event Hosting / Emcee',
-  coaching: '1:1 Coaching',
-  accelerator: 'Purpose Accelerator Cohort',
-  scholarship: 'Your Scholarship Era Course',
+  experience_curation: 'Experience Curation',
   website: 'Custom Website',
-  portal: 'Client Portal',
-  tools: 'Business Tools',
   brand: 'Brand Identity Consulting',
   creative: 'Creative Direction',
+  lead_generation: 'Lead Generation Campaigns',
+  partnerships: 'Brand Partnerships',
   organization: 'Organization / Corporate Inquiry',
+  coaching: '1:1 Coaching',
+}
+
+// Display-only labels for inquiry types retired on 2026-12-08, so historical
+// bookings still show a readable name. Not offered as selectable options.
+const legacyInquiryTypeLabels: Record<string, string> = {
   existing_project: 'Existing Project',
+  accelerator: 'Purpose Accelerator Cohort',
+  scholarship: 'Your Scholarship Era Course',
+  portal: 'Client Portal',
+  tools: 'Business Tools',
 }
 
 type FilterType = 'all' | 'upcoming' | 'past'

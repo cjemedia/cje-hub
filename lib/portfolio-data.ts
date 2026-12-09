@@ -8,7 +8,7 @@ export const CATEGORY_LABELS: Record<PortfolioCategory, string> = {
 
 export const CATEGORY_CTAS: Record<PortfolioCategory, { label: string; href: string }> = {
   marketing: { label: "Let's Build Your Brand", href: '/booking?type=brand&inquiry=true' },
-  experiences: { label: "Let's Create an Experience", href: '/booking?type=hosting&inquiry=true' },
+  experiences: { label: "Let's Create an Experience", href: '/booking?type=experience_curation&inquiry=true' },
   speaking: { label: 'Book Ciara J.', href: '/booking?type=speaking&inquiry=true' },
 }
 

@@ -29,7 +29,7 @@ export default function ExperiencesPage() {
             creativity all in one room.
           </p>
           <Link
-            href="/booking?type=hosting&inquiry=true"
+            href="/booking?type=experience_curation&inquiry=true"
             className="mt-10 inline-flex items-center gap-2 bg-[#81D8D0] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-[#111111] transition-opacity hover:opacity-90"
           >
             Create an Experience <ArrowRight size={16} aria-hidden />
@@ -61,7 +61,7 @@ export default function ExperiencesPage() {
       <section className="bg-[#bfe5ef] py-20">
         <div className="section-max-width px-6 text-center">
           <Link
-            href="/booking?type=hosting&inquiry=true"
+            href="/booking?type=experience_curation&inquiry=true"
             className="inline-flex items-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
           >
             Let&rsquo;s Create an Experience <ArrowRight size={16} aria-hidden />

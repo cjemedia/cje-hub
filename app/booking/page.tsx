@@ -8,21 +8,44 @@ import Footer from '@/components/Footer'
 import { Calendar, ArrowRight, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
 import Image from 'next/image'
 
-// Inquiry type mapping
+// Inquiry type options, in display order
 const inquiryTypes: Record<string, string> = {
   existing_client: "I'm an Existing Client",
   speaking: 'Speaking Engagement',
   workshop: 'Workshop / Training',
   hosting: 'Event Hosting / Emcee',
-  coaching: '1:1 Coaching',
-  accelerator: 'Purpose Accelerator Cohort',
-  scholarship: 'Your Scholarship Era Course',
+  experience_curation: 'Experience Curation',
   website: 'Custom Website',
-  portal: 'Client Portal',
-  tools: 'Business Tools',
   brand: 'Brand Identity Consulting',
   creative: 'Creative Direction',
+  lead_generation: 'Lead Generation Campaigns',
+  partnerships: 'Brand Partnerships',
   organization: 'Organization / Corporate Inquiry',
+  coaching: '1:1 Coaching',
+}
+
+// Legacy ?type= values from older links, mapped to the closest current option.
+// These keys are for prefill only and do not appear in the dropdown.
+const legacyInquiryTypeAliases: Record<string, string> = {
+  scholarship: '1:1 Coaching',
+  accelerator: '1:1 Coaching',
+  portal: 'Custom Website',
+  tools: 'Custom Website',
+  existing_project: "I'm an Existing Client",
+  experience: 'Experience Curation',
+}
+
+// Show project names in plain English, including when a link passes a slug.
+function formatProjectName(rawProject: string): string {
+  const trimmed = rawProject.trim()
+  if (!trimmed) return ''
+  const isSlugLike = /^[a-z0-9]+(?:[-_][a-z0-9]+)+$/.test(trimmed)
+  if (!isSlugLike) return trimmed.replace(/\s+/g, ' ')
+  return trimmed
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
 }
 
 function BookingContent() {
@@ -31,11 +54,21 @@ function BookingContent() {
   const inquiryParam = searchParams.get('inquiry')
   const projectParam = searchParams.get('project')
   const initialType = useMemo(() => {
-    if (typeParam && inquiryTypes[typeParam]) {
-      return inquiryTypes[typeParam]
+    if (!typeParam) return null
+    const normalizedType = typeParam.trim().toLowerCase()
+    if (inquiryTypes[normalizedType]) {
+      return inquiryTypes[normalizedType]
     }
-    return null
+    if (legacyInquiryTypeAliases[normalizedType]) {
+      return legacyInquiryTypeAliases[normalizedType]
+    }
+    const labelMatch = Object.values(inquiryTypes).find(
+      (label) => label.toLowerCase() === normalizedType
+    )
+    return labelMatch ?? null
   }, [typeParam])
+
+  const projectName = projectParam ? formatProjectName(projectParam) : ''
 
   const [selectedType, setSelectedType] = useState<string | null>(initialType)
   const [selectedDate, setSelectedDate] = useState<string>('')
@@ -48,7 +81,7 @@ function BookingContent() {
     email: '',
     phone: '',
     company: '',
-    notes: projectParam ? `I'm inquiring about work like: ${projectParam}. ` : '',
+    notes: projectName ? `I'm inquiring about work like: ${projectName}. ` : '',
   })
   const [subscribe, setSubscribe] = useState(false)
   const [honeypot, setHoneypot] = useState('')
