@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
-import { ArrowRight, Globe, Lock, Package, Settings, Sparkles, Target } from 'lucide-react'
+import { ArrowRight, Globe, Megaphone, Sparkles, Target } from 'lucide-react'
 import Link from 'next/link'
 
 export default function BrandingPage() {
@@ -15,21 +15,6 @@ export default function BrandingPage() {
       description: 'Fully custom design, not templates. Mobile responsive. Free hosting included. 30 days post-launch support.',
     },
     {
-      icon: Lock,
-      title: 'Client Portals',
-      description: 'Secure branded login area. Admin dashboard. User authentication & security.',
-    },
-    {
-      icon: Package,
-      title: 'Website & Portal Bundle',
-      description: 'Complete digital presence. Best value package.',
-    },
-    {
-      icon: Settings,
-      title: 'Business Tools',
-      description: 'Custom software solutions. Tailored to your workflow. Training & 60 days support.',
-    },
-    {
       icon: Sparkles,
       title: 'Creative Direction',
       description: 'Content shoot direction. Visual strategy. Campaign concepts.',
@@ -38,6 +23,11 @@ export default function BrandingPage() {
       icon: Target,
       title: 'Brand Identity Consulting',
       description: 'Brand strategy sessions. Visual direction guidance. Clarity on positioning & messaging.',
+    },
+    {
+      icon: Megaphone,
+      title: 'Lead Generation Campaigns',
+      description: 'Social ad campaigns built to generate leads, not just likes. Targeted strategy, creative, and optimization that turn attention into inquiries.',
     },
   ]
 
@@ -74,7 +64,7 @@ export default function BrandingPage() {
               CJE Media
             </h1>
             <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
-              Custom websites, portals, and brand identity, built for your vision.
+              Websites, branding, and social ads built for your vision
             </p>
             <div className="flex justify-center">
               <a href="/booking?inquiry=true" className="border border-white text-white px-8 py-4 rounded-lg hover:bg-white/10 transition-colors text-center inline-flex items-center justify-center">
