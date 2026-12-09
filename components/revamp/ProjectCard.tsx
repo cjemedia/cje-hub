@@ -15,24 +15,23 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
 
   return (
     <article className="group flex flex-col bg-white border border-[#111111]/10 hover:border-[#111111]/30 transition-colors">
-      {project.imageUrl ? (
-        <div className="flex items-center justify-center py-10 bg-[#F5F0E8]">
-          <div className="relative h-36 w-36 rounded-full overflow-hidden bg-white">
-            <Image
-              src={project.imageUrl}
-              alt={project.imageAlt}
-              fill
-              sizes="144px"
-              className="object-contain p-3"
-            />
-          </div>
-        </div>
-      ) : null}
-
       <div className="flex flex-1 flex-col gap-3 p-6 sm:p-8">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#111111]/50">
-          {project.categories.map((c) => CATEGORY_LABELS[c]).join(' · ')}
-        </p>
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#111111]/50">
+            {project.categories.map((c) => CATEGORY_LABELS[c]).join(' · ')}
+          </p>
+          {project.imageUrl ? (
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-[#111111]/10 bg-[#F5F0E8] sm:h-24 sm:w-24">
+              <Image
+                src={project.imageUrl}
+                alt={project.imageAlt}
+                fill
+                sizes="96px"
+                className="object-contain p-2.5"
+              />
+            </div>
+          ) : null}
+        </div>
         <h3 className="font-display text-2xl uppercase tracking-wide text-[#111111]">
           {project.name}
         </h3>
