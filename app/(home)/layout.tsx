@@ -5,7 +5,7 @@ export const metadata: Metadata = generateMetadata({
   title: 'Home',
   description: 'Where creativity, clarity, and connection meet. Purpose-driven storytelling, speaking, and strategic visibility.',
   url: '/',
-  image: '/images/cje19.png',
+  image: '/images/cje9.JPG',
 })
 
 export default function HomeLayout({

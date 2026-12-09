@@ -75,15 +75,17 @@ export default function Home() {
               </div>
             </div>
             <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <Image
-                src="/images/cje19.png"
-                alt="Ciara J. Evans, editorial portrait"
-                width={1200}
-                height={1600}
-                priority
-                quality={85}
-                className="h-auto w-full object-contain object-bottom"
-              />
+              <div className="relative aspect-[2/3] w-full overflow-hidden border border-white/15">
+                <Image
+                  src="/images/cje9.JPG"
+                  alt="Ciara J. Evans, editorial portrait"
+                  width={4000}
+                  height={6000}
+                  priority
+                  quality={100}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

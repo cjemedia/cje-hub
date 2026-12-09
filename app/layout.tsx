@@ -53,7 +53,7 @@ export default function RootLayout({
     "@type": "Person",
     "name": "Ciara J. Evans",
     "url": "https://www.ciarajevans.com",
-    "image": "https://www.ciarajevans.com/images/cje19.png",
+    "image": "https://www.ciarajevans.com/images/cje9.JPG",
     "jobTitle": "Speaker, Host, Purpose Coach",
     "description": "Where creativity, clarity, and connection meet. Purpose-driven storytelling, speaking, and strategic visibility.",
     "sameAs": [
