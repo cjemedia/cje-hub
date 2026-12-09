@@ -48,8 +48,11 @@ export default function AboutPage() {
         <div className="section-max-width px-6">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">About</p>
           <h1 className="font-display text-5xl sm:text-6xl uppercase tracking-wide text-white">
-            Cool girls have cool jobs.
+            About Ciara J. Evans
           </h1>
+          <p className="mt-4 font-display text-2xl sm:text-3xl uppercase tracking-wide text-[#81D8D0]">
+            Cool girls have cool jobs.
+          </p>
         </div>
       </section>
 
@@ -68,9 +71,29 @@ export default function AboutPage() {
             </div>
             <div className="space-y-5 text-lg leading-relaxed text-[#111111]/80">
               <p>
-                Ciara J. Evans is a marketing strategist, speaker, creative entrepreneur,
-                storyteller and founder. Her personal brand serves as the umbrella connecting her
-                businesses, professional services, educational resources and creative partnerships.
+                Ciara J. Evans is a Houston-based marketing strategist, speaker, creative
+                entrepreneur, and founder. For more than a decade she has helped brands,
+                businesses, and communities turn identity into visibility, experiences, and
+                revenue.
+              </p>
+              <p>
+                She founded CJE Media, her marketing and brand strategy agency; CJE Experiences,
+                which curates brand events and social experiences across Houston; and The
+                Branding Lab, her education community where entrepreneurs build their brands
+                experiment by experiment. She also co-founded CTRL. ALT. CREATE., a creative
+                community for catalysts, creatives, and emerging entrepreneurs.
+              </p>
+              <p>
+                Her work spans brand strategy, websites, content, and live experiences for
+                clients including Collective Realty Co., Southern Belle Beach Venue, and
+                Girl&rsquo;s Girls The Brand. On stage, she has spoken, hosted, and facilitated
+                at the NFL Hall of Fame College &amp; Career Event, the Branding &amp; Social
+                Media Audit Workshop, and Ladies in Business in Chicago.
+              </p>
+              <p>
+                Cool girls have cool jobs, and Ciara J.&rsquo;s is helping other people build
+                theirs, with strategy, storytelling, and experiences that actually move people
+                to action.
               </p>
               <blockquote className="border-l-4 border-[#81D8D0] py-2 pl-6 font-display text-2xl uppercase tracking-wide text-[#111111]">
                 Where creativity meets strategy.

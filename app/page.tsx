@@ -152,7 +152,7 @@ export default function Home() {
                 href="/about"
                 className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#111111] underline decoration-[#81D8D0] decoration-2 underline-offset-4 hover:decoration-[#111111]"
               >
-                Get to Know Ciara <ArrowRight size={16} aria-hidden />
+                Get to Know Ciara J. <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
