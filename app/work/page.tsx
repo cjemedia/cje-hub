@@ -12,20 +12,18 @@ export const metadata: Metadata = {
 }
 
 export default function WorkPage() {
-
   return (
     <main className="min-h-screen bg-[#F5F0E8] font-body overflow-x-hidden">
       <Navigation />
 
       <section className="bg-[#111111] pt-40 pb-20 sm:pt-48">
         <div className="section-max-width px-6">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">Selected Work</p>
           <h1 className="font-display text-5xl sm:text-6xl uppercase tracking-wide text-white">
             Good work speaks for itself.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
-            A look at the brands, experiences and conversations I&rsquo;ve had the opportunity to
-            bring to life.
+            A look at a few brands, experiences, and conversations I&rsquo;ve had the
+            opportunity to bring to life.
           </p>
         </div>
       </section>

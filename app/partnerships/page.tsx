@@ -1,136 +1,81 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import { HeartHandshake, MapPin, Megaphone, Store } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import Button from '@/components/Button'
-import { ArrowRight, Users, Presentation, GraduationCap, Briefcase, Mic, Target } from 'lucide-react'
+import PartnerForm from '@/components/partner/PartnerForm'
 
-export default function OrganizationsPage() {
-  const services = [
-    {
-      icon: Target,
-      title: 'Purpose & Leadership Workshops',
-      description: 'Transformative workshops that help teams discover their collective purpose and develop authentic leadership skills.',
-    },
-    {
-      icon: Presentation,
-      title: 'Brand Storytelling Workshops',
-      description: 'Interactive sessions teaching organizations how to craft and share compelling brand narratives that resonate.',
-    },
-    {
-      icon: Briefcase,
-      title: 'Professional Development Training',
-      description: 'Comprehensive training programs designed to elevate team performance, communication, and professional growth.',
-    },
-    {
-      icon: GraduationCap,
-      title: 'Scholarship Readiness Programs',
-      description: 'Specialized programs for schools and educational institutions to prepare students for scholarship success.',
-    },
-    {
-      icon: Users,
-      title: 'College & Career Readiness Sessions',
-      description: 'Engaging sessions that equip students with the tools and confidence needed for college and career transitions.',
-    },
-    {
-      icon: Mic,
-      title: 'Event Moderation/Hosting Packages',
-      description: 'Complete event hosting solutions, from corporate conferences to school assemblies, ensuring memorable experiences.',
-    },
-  ]
+const WAYS_TO_PARTNER = [
+  {
+    icon: Megaphone,
+    title: 'Sponsor',
+    description:
+      'Put your brand in the room where the conversation is happening. Our community meets your brand in person.',
+  },
+  {
+    icon: MapPin,
+    title: 'Host',
+    description:
+      'Bring the experience to your space. We bring the guests, the energy, and a room people want to be in. New faces discover your space.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Support',
+    description:
+      'Fuel the details people remember, from products to services to the finishing touches. Guests experience and remember your brand.',
+  },
+  {
+    icon: Store,
+    title: 'Vendor / Other',
+    description:
+      'Bring your products or services into the room as a vendor, or tell us the collaboration you have in mind. We love a good idea.',
+  },
+]
 
+export default function PartnershipsPage() {
   return (
-    <main className="min-h-screen bg-dark overflow-x-hidden">
+    <main className="min-h-screen overflow-x-hidden bg-[#F5F0E8] font-body">
       <Navigation />
 
-      {/* HERO SECTION */}
-      <section className="relative min-h-[60vh] flex items-center justify-center bg-dark pt-32 pb-16">
-        <div className="section-max-width text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="text-accent uppercase tracking-widest text-sm mb-6">
-              For Organizations
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Partner With Ciara J.
-            </h1>
-            <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
-              Workshops, training, and speaking services for teams, schools, and organizations. 
-              Bring purpose-driven transformation to your institution with customized programs that inspire and empower.
-            </p>
-            <div className="flex justify-center">
-              <a href="/booking?inquiry=true" className="border border-white text-white px-8 py-4 rounded-lg hover:bg-white/10 transition-colors text-center inline-flex items-center justify-center">
-                Contact Us
-              </a>
-            </div>
-          </motion.div>
+      <section className="bg-[#111111] pb-20 pt-40 sm:pt-48">
+        <div className="section-max-width px-6">
+          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">
+            Sponsors &middot; Vendors &middot; Partners
+          </p>
+          <h1 className="font-display text-5xl uppercase tracking-wide text-white sm:text-6xl">
+            Partner With Us
+          </h1>
+          <p className="mt-6 max-w-4xl text-balance text-lg leading-relaxed text-white/70">
+            Sponsor an experience, host one in your space, support the details, or bring your
+            brand into the room as a vendor. Tell us how you want to partner and let&rsquo;s build!
+          </p>
         </div>
       </section>
 
-      {/* SERVICES GRID */}
-      <section className="section-padding bg-dark-light">
-        <div className="section-max-width">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
-              Our Services
-            </h2>
-            <p className="text-lg text-white/80 max-w-2xl mx-auto">
-              Comprehensive solutions tailored to your organization's needs
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group bg-dark p-8 rounded-2xl hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-white/20"
-              >
-                <div className="w-16 h-16 bg-accent/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/30 transition-colors">
-                  <service.icon size={32} className="text-accent" />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-4">{service.title}</h3>
-                <p className="text-white/80 leading-relaxed">{service.description}</p>
-              </motion.div>
+      <section className="py-16 sm:py-24">
+        <div className="section-max-width px-6">
+          <h2 className="font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
+            Ways to Partner
+          </h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {WAYS_TO_PARTNER.map((way) => (
+              <article key={way.title} className="border-t-4 border-[#81D8D0] bg-white p-8">
+                <way.icon size={32} className="text-[#111111]" aria-hidden />
+                <h3 className="mt-6 font-display text-2xl uppercase tracking-wide text-[#111111]">
+                  {way.title}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-[#111111]/70">
+                  {way.description}
+                </p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section className="section-padding bg-dark-light">
-        <div className="section-max-width">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Request a Proposal
-            </h2>
-            <p className="text-lg text-white/80 mb-8 leading-relaxed">
-              Ready to bring purpose-driven transformation to your organization? Let's discuss your needs and create a customized proposal.
-            </p>
-            <Button href="/booking?type=organization" size="lg" className="btn-primary">
-              <span>Get Started</span>
-              <ArrowRight className="ml-2" size={20} />
-            </Button>
-          </motion.div>
+      <section className="bg-[#F5F0E8] pb-20 sm:pb-28">
+        <div className="section-max-width px-6">
+          <div className="mx-auto max-w-4xl">
+            <PartnerForm />
+          </div>
         </div>
       </section>
 
@@ -138,4 +83,3 @@ export default function OrganizationsPage() {
     </main>
   )
 }
-

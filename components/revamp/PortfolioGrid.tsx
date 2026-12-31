@@ -12,7 +12,7 @@ import ProjectCard from './ProjectCard'
 type Filter = 'all' | PortfolioCategory
 
 const FILTERS: { value: Filter; label: string }[] = [
-  { value: 'all', label: 'All Work' },
+  { value: 'all', label: 'All' },
   { value: 'marketing', label: CATEGORY_LABELS.marketing },
   { value: 'experiences', label: CATEGORY_LABELS.experiences },
   { value: 'speaking', label: CATEGORY_LABELS.speaking },
@@ -29,13 +29,12 @@ export default function PortfolioGrid() {
       .finally(() => setLoaded(true))
   }, [])
 
-  const visible = useMemo(
-    () =>
-      filter === 'all'
-        ? projects
-        : projects.filter((p) => p.categories.includes(filter)),
-    [filter, projects]
-  )
+  const visible = useMemo(() => {
+    const workProjects = projects.filter((p) => !p.excludeFromWork)
+    return filter === 'all'
+      ? workProjects
+      : workProjects.filter((p) => p.categories.includes(filter))
+  }, [filter, projects])
 
   if (!loaded || projects.length === 0) return null
 

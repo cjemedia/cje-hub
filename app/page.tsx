@@ -1,21 +1,28 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { Pinyon_Script } from 'next/font/google'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import SelectedWork from '@/components/revamp/SelectedWork'
 import CredibilityStrip from '@/components/revamp/CredibilityStrip'
-import UpcomingExperiences from '@/components/revamp/UpcomingExperiences'
+
+const script = Pinyon_Script({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+})
 
 const PATHWAYS = [
   {
     name: 'CJE Media',
-    copy: 'Strategic marketing and creative direction for brands ready to be seen, remembered and experienced.',
+    copy: 'Strategic marketing, creative direction, and lead generation campaigns for brands ready to be seen, remembered, and booked.',
     cta: 'Build Your Brand',
     href: '/branding',
   },
   {
     name: 'CJE Experiences',
+    tagline: true,
     copy: 'Thoughtfully curated events and brand experiences that bring people, purpose, and creativity all in one room.',
     cta: 'Create an Experience',
     href: '/experiences',
@@ -28,129 +35,169 @@ const PATHWAYS = [
   },
   {
     name: 'The Branding Lab',
+    pill: 'Coming Soon',
     copy: 'A space for creatives and entrepreneurs to learn marketing, build their brands and put their ideas into action.',
-    cta: 'Explore The Lab',
-    href: 'https://lab.ciarajevans.com',
-    external: true,
+    cta: 'Explore The Branding Lab',
+    href: '/branding-lab',
   },
 ]
 
 const CONTENT_SERIES = ['Marketing Mondays', 'Cool Girls Have Cool Jobs', 'Lifestyle Diaries']
 
 export default function Home() {
-
   return (
     <main className="min-h-screen bg-[#F5F0E8] font-body overflow-x-hidden">
       <Navigation />
-      <h1 className="sr-only">Ciara J. Evans | Where creativity meets strategy</h1>
 
-      {/* HERO */}
-      <section className="relative bg-[#111111] pt-36 pb-0 sm:pt-44">
-        <div className="section-max-width px-6">
-          <div className="grid items-end gap-10 lg:grid-cols-2">
-            <div className="pb-16 lg:pb-24">
-              <p className="mb-6 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">
-                Marketing Strategist. Speaker. Creative Entrepreneur.
-              </p>
-              <h2 className="font-display text-5xl sm:text-7xl uppercase leading-[0.95] tracking-wide text-white">
-                Where creativity meets strategy.
-              </h2>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">
-                Building brands, curating experiences and creating spaces for people to turn
-                their ideas into action.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  href="/booking?inquiry=true"
-                  className="inline-flex items-center gap-2 bg-[#81D8D0] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-[#111111] transition-opacity hover:opacity-90"
-                >
-                  Let&rsquo;s Work Together <ArrowRight size={16} aria-hidden />
-                </Link>
-                <Link
-                  href="/work"
-                  className="inline-flex items-center gap-2 border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-white"
-                >
-                  Explore My Work
-                </Link>
-              </div>
-            </div>
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <div className="relative aspect-[2/3] w-full overflow-hidden border border-white/15">
-                <Image
-                  src="/images/cje9.JPG"
-                  alt="Ciara J. Evans, editorial portrait"
-                  width={4000}
-                  height={6000}
-                  priority
-                  quality={100}
-                  className="h-full w-full object-cover"
-                />
-              </div>
+      {/* HERO: papers photo (cje9.JPG, exact approved photo) as the
+          full-viewport horizontal background, eyes and papers as the
+          focal point, headline moved down over a dark fade. */}
+      <section className="relative flex min-h-[100svh] overflow-hidden bg-[#111111] text-white">
+        <Image
+          src="/images/cje9.JPG"
+          alt="Ciara J. Evans holding papers, eyes looking over the top"
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-[58%_0%] sm:object-[center_46%]"
+        />
+        {/* Dark fade: from the top on mobile, from the left on desktop */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.88)_0%,rgba(10,10,10,0.62)_34%,rgba(10,10,10,0.08)_58%,rgba(10,10,10,0)_72%)] sm:bg-[linear-gradient(90deg,rgba(10,10,10,0.9)_0%,rgba(10,10,10,0.74)_36%,rgba(10,10,10,0.22)_60%,rgba(10,10,10,0)_78%)]"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 hidden bg-[linear-gradient(0deg,rgba(10,10,10,0.32)_0%,rgba(10,10,10,0)_42%)] sm:block"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] items-stretch px-5 sm:px-[clamp(20px,5vw,72px)]">
+          <div className="flex max-w-[640px] flex-col justify-start pb-10 pt-36 sm:justify-center sm:py-12">
+            <p className="text-[0.6rem] uppercase leading-[1.9] tracking-[0.24em] text-[#81D8D0] sm:text-sm sm:tracking-[0.3em]">
+              Marketing Strategist. Speaker. Creative Entrepreneur.
+            </p>
+            <h1 className="mt-2.5 font-display text-[clamp(1.9rem,9vw,2.4rem)] uppercase leading-[1.02] tracking-wide text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] sm:mt-[62px] sm:text-[clamp(3rem,6.2vw,5.6rem)]">
+              Where creativity meets strategy.
+            </h1>
+            <p className="mt-4 max-w-[480px] text-[0.92rem] font-light leading-[1.65] text-[#f2f2f2] [text-shadow:0_1px_14px_rgba(0,0,0,0.55)] sm:text-[clamp(1rem,1.4vw,1.2rem)]">
+              Building brands, curating experiences and creating spaces for people to turn
+              their ideas into action.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3.5">
+              <Link
+                href="/booking?inquiry=true"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#81D8D0] px-6 py-3.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+              >
+                Let&rsquo;s Work Together <ArrowRight size={16} aria-hidden />
+              </Link>
+              <Link
+                href="#world"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/65 bg-black/25 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#81D8D0] hover:text-[#81D8D0]"
+              >
+                Explore the World of CJE
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* BRAND CREDIBILITY: renders only when real logo assets exist in portfolio data */}
+      {/* BRAND CREDIBILITY: 12 real partner logos, transparent on cream */}
       <CredibilityStrip />
 
       {/* THE WORLD OF CJE */}
-      <section className="bg-[#F5F0E8] py-20 sm:py-28">
-        <div className="section-max-width px-6">
+      <section id="world" className="scroll-mt-28 bg-[#F5F0E8] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-[clamp(20px,5vw,72px)]">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">The World of CJE</p>
-          <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
+          <h2 className="font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
             More than one way to build with me.
           </h2>
-          <div className="mt-14 grid gap-px bg-[#111111]/10 sm:grid-cols-2">
+          <div className="mt-14 grid border-t border-[#ddd5c6] sm:grid-cols-2">
             {PATHWAYS.map((pathway) => (
-              <article key={pathway.name} className="flex flex-col bg-[#F5F0E8] p-8 sm:p-12">
+              <article
+                key={pathway.name}
+                className="flex flex-col border-b border-[#ddd5c6] py-8 sm:p-[clamp(30px,4vw,52px)] sm:odd:border-r sm:odd:pl-0 sm:even:pr-0"
+              >
+                {pathway.pill ? (
+                  <span className="mb-[18px] inline-block self-start rounded-full border border-[#111111] bg-[#81D8D0] px-3.5 py-[7px] text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#111111]">
+                    {pathway.pill}
+                  </span>
+                ) : null}
                 <h3 className="font-display text-3xl uppercase tracking-wide text-[#111111]">
                   {pathway.name}
                 </h3>
-                <p className="mt-4 flex-1 text-lg leading-relaxed text-[#111111]/70">{pathway.copy}</p>
+                {pathway.tagline ? (
+                  <p className="mb-0.5 mt-5 text-[1.05rem] font-semibold leading-[1.55] tracking-[0.01em] text-[#111111]">
+                    <span aria-hidden className="mb-3.5 block h-[3px] w-9 bg-[#81D8D0]" />
+                    Don&rsquo;t just host an event.{' '}
+                    <span className="bg-[linear-gradient(transparent_64%,#81D8D0_64%)] px-0.5">
+                      Give them an experience.
+                    </span>
+                  </p>
+                ) : null}
+                <p className="mb-6 mt-4 flex-1 text-[1.02rem] font-light leading-[1.7] text-[#5c5c58]">
+                  {pathway.copy}
+                </p>
                 <Link
                   href={pathway.href}
-                  target={pathway.external ? '_blank' : undefined}
-                  rel={pathway.external ? 'noopener noreferrer' : undefined}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#111111] underline decoration-[#81D8D0] decoration-2 underline-offset-4 hover:decoration-[#111111]"
+                  className="mt-auto inline-flex min-h-[36px] items-center gap-2 self-start border-b-2 border-[#81D8D0] pb-[5px] text-sm font-bold uppercase tracking-[0.1em] text-[#111111] hover:border-[#111111]"
                 >
                   {pathway.cta} <ArrowRight size={16} aria-hidden />
                 </Link>
               </article>
             ))}
           </div>
+          <div className="mt-[38px] flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+            <p className="text-[1.08rem] font-light leading-[1.6] text-[#5c5c58]">
+              Want to sponsor, host, or support an experience?
+            </p>
+            <Link
+              href="/partner-with-us"
+              className="inline-flex min-h-[46px] shrink-0 items-center gap-2 bg-[#111111] px-[30px] py-[17px] text-[0.8rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2a2a2a]"
+            >
+              Partner With Us <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* MEET CIARA J. */}
       <section className="bg-white py-20 sm:py-28">
-        <div className="section-max-width px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div className="relative h-[480px] overflow-hidden lg:h-[620px]">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-[clamp(20px,5vw,72px)]">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-[clamp(32px,6vw,88px)]">
+            <div className="relative aspect-[4/4.6] overflow-hidden sm:aspect-[4/4.4]">
               <Image
-                src="/images/cje2.JPEG"
-                alt="Ciara J. Evans professional portrait"
+                src="/images/dec31/meet-cool-girls.jpg"
+                alt="Ciara J. Evans smiling while seated at a table in conversation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                quality={85}
-                className="object-cover"
+                quality={90}
+                className="object-cover object-[center_52%]"
               />
             </div>
             <div>
               <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">Meet Ciara J.</p>
-              <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
+              <h2 className="font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
                 Cool girls have cool jobs.
               </h2>
-              <div className="mt-6 space-y-4 text-lg leading-relaxed text-[#111111]/70">
+              <div className="mt-6 space-y-[18px] text-[1.08rem] font-light leading-[1.75] text-[#5c5c58]">
                 <p>
                   Ciara J. Evans is a multidimensional creative entrepreneur, marketing strategist,
                   speaker and founder who brings ideas to life through strategy, storytelling and
                   experiences.
                 </p>
+                <p>
+                  Her work is rooted in faith and built through creativity and execution. Every
+                  business, community and experience is a different expression of one brand, built
+                  to help people recognize what they have and actually bring it to life.
+                </p>
               </div>
+              <span className={`${script.className} mb-[26px] mt-1.5 block text-[2rem] leading-[1.2] text-[#111111]`}>
+                I&rsquo;m becoming a woman who understands God didn&rsquo;t give me all these gifts
+                to limit myself to just one.
+              </span>
               <Link
                 href="/about"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#111111] underline decoration-[#81D8D0] decoration-2 underline-offset-4 hover:decoration-[#111111]"
+                className="inline-flex min-h-[36px] items-center gap-2 border-b-2 border-[#81D8D0] pb-[5px] text-sm font-bold uppercase tracking-[0.1em] text-[#111111] hover:border-[#111111]"
               >
                 Get to Know Ciara J. <ArrowRight size={16} aria-hidden />
               </Link>
@@ -162,24 +209,21 @@ export default function Home() {
       {/* SELECTED WORK */}
       <SelectedWork />
 
-      {/* UPCOMING EXPERIENCES */}
-      <UpcomingExperiences />
-
       {/* STAY CONNECTED */}
       <section className="bg-white py-20 sm:py-28">
-        <div className="section-max-width px-6">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">Stay Connected</p>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-[clamp(20px,5vw,72px)]">
+          <p className="text-sm uppercase tracking-[0.3em] text-[#111111]/50">Stay Connected</p>
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
             {CONTENT_SERIES.map((name) => (
-              <article key={name} className="border border-[#111111]/10 p-8">
-                <h3 className="font-display text-2xl uppercase tracking-wide text-[#111111]">
+              <article key={name} className="border border-[#e7e0d2] px-8 py-9">
+                <h3 className="mb-[26px] font-display text-2xl uppercase tracking-wide text-[#111111]">
                   {name}
                 </h3>
                 <a
                   href="https://instagram.com/ciaraj.media"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#111111] underline decoration-[#81D8D0] decoration-2 underline-offset-4 hover:decoration-[#111111]"
+                  className="inline-flex min-h-[36px] items-center gap-2 border-b-2 border-[#81D8D0] pb-[5px] text-sm font-bold uppercase tracking-[0.1em] text-[#111111] hover:border-[#111111]"
                 >
                   Instagram <ArrowRight size={16} aria-hidden />
                 </a>
@@ -190,18 +234,18 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#bfe5ef] py-20 sm:py-28">
-        <div className="section-max-width px-6 text-center">
-          <h2 className="font-display text-5xl sm:text-6xl uppercase tracking-wide text-[#111111]">
+      <section className="bg-[#bfe5ef] py-20 text-[#111111] sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-5 text-center sm:px-[clamp(20px,5vw,72px)]">
+          <h2 className="font-display text-5xl uppercase tracking-wide text-[#111111] sm:text-6xl">
             Ready to Build?
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#111111]/70">
+          <p className="mx-auto mb-9 mt-5 max-w-[620px] text-lg font-light leading-[1.65] text-[#111111]/80">
             Whether you&rsquo;re building a brand, planning an experience or looking for your next
             speaker, let&rsquo;s make it happen.
           </p>
           <Link
             href="/booking?inquiry=true"
-            className="mt-10 inline-flex items-center gap-2 bg-[#111111] px-10 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[46px] items-center gap-2 bg-[#111111] px-[30px] py-[17px] text-[0.8rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2a2a2a]"
           >
             Let&rsquo;s Work Together <ArrowRight size={16} aria-hidden />
           </Link>

@@ -1,6 +1,11 @@
 import { createClient } from '@/lib/supabase/client'
 import { fetchAllRows } from '@/lib/supabase/fetch-all-rows'
-import type { PortfolioCategory, PortfolioProject } from '@/lib/portfolio-data'
+import {
+  applyDec31Override,
+  DEC31_ADDED_PROJECTS,
+  type PortfolioCategory,
+  type PortfolioProject,
+} from '@/lib/portfolio-data'
 
 export * from '@/lib/portfolio-data'
 
@@ -67,7 +72,15 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
         .order('sort_order', { ascending: true })
         .range(from, to)
     )
-    return rows.map(rowToProject)
+    const projects = rows.map(rowToProject)
+    // Dec 31 approved additions (Open Tabs) appear even before the SQL
+    // insert runs; once the row exists, the database copy is used.
+    for (const added of DEC31_ADDED_PROJECTS) {
+      if (!projects.some((p) => p.slug === added.slug)) projects.push(added)
+    }
+    return projects
+      .map(applyDec31Override)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
   } catch {
     return []
   }

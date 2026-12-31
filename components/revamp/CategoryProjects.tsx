@@ -12,7 +12,9 @@ export default function CategoryProjects({ category }: { category: PortfolioCate
     getPortfolioProjects().then(setProjects)
   }, [])
 
-  const visible = projects.filter((p) => p.categories.includes(category))
+  const visible = projects
+    .filter((p) => p.categories.includes(category))
+    .sort((a, b) => a.sortOrder - b.sortOrder)
   if (visible.length === 0) return null
 
   return (

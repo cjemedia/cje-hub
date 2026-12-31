@@ -10,7 +10,9 @@ export default function ImpactMetric({
   return (
     <div className="flex items-end gap-4">
       <span
-        className={`font-display text-6xl sm:text-7xl leading-none ${
+        className={`font-display uppercase leading-none ${
+          metric.value.length > 4 ? 'text-4xl sm:text-5xl' : 'text-6xl sm:text-7xl'
+        } ${
           tone === 'dark' ? 'text-[#111111]' : 'text-white'
         }`}
       >

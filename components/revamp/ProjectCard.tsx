@@ -27,7 +27,11 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
                 alt={project.imageAlt}
                 fill
                 sizes="96px"
-                className="object-contain p-2.5"
+                className={
+                  project.imageKind === 'flyer'
+                    ? 'object-cover'
+                    : 'object-contain p-2.5'
+                }
               />
             </div>
           ) : null}
@@ -62,7 +66,8 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-[#111111]/60 hover:text-[#111111]"
             >
-              Visit site <ArrowUpRight size={14} aria-hidden />
+              {project.externalLabel ?? 'Visit site'}{' '}
+              <ArrowUpRight size={14} aria-hidden />
             </a>
           ) : null}
           {project.instagramUrl ? (
@@ -72,7 +77,8 @@ export default function ProjectCard({ project }: { project: PortfolioProject }) 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-[#111111]/60 hover:text-[#111111]"
             >
-              <Instagram size={14} aria-hidden /> Instagram
+              <Instagram size={14} aria-hidden />{' '}
+              {project.instagramLabel ?? 'Instagram'}
             </a>
           ) : null}
         </div>

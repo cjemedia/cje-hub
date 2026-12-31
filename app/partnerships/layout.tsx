@@ -2,8 +2,9 @@ import { Metadata } from 'next'
 import { generateMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Partnerships',
-  description: 'Partner with Ciara J. Evans for brand collaborations, speaking engagements, and strategic partnerships.',
+  title: 'Partner With Us',
+  description:
+    'Sponsor an experience, host one in your space, support the details, or bring your brand into the room as a vendor with CJE Experiences and CTRL. ALT. CREATE.',
   url: '/partnerships',
 })
 
@@ -14,4 +15,3 @@ export default function PartnershipsLayout({
 }) {
   return <>{children}</>
 }
-

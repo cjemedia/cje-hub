@@ -11,31 +11,33 @@ export const metadata: Metadata = {
     'Ciara J. Evans is a marketing strategist, speaker, creative entrepreneur, storyteller and founder.',
 }
 
-const VENTURES = [
+// Identical to the homepage World of CJE section (Dec 31 preview).
+const PATHWAYS = [
   {
     name: 'CJE Media',
-    copy: 'Marketing, branding and creative strategy.',
-    href: '/branding',
+    copy: 'Strategic marketing, creative direction, and lead generation campaigns for brands ready to be seen, remembered, and booked.',
     cta: 'Build Your Brand',
+    href: '/branding',
   },
   {
     name: 'CJE Experiences',
-    copy: 'Experiential marketing, event curation, production and hosting.',
-    href: '/experiences',
+    tagline: true,
+    copy: 'Thoughtfully curated events and brand experiences that bring people, purpose, and creativity all in one room.',
     cta: 'Create an Experience',
+    href: '/experiences',
+  },
+  {
+    name: 'Speaking & Hosting',
+    copy: 'Bringing intentionality and engaging conversations to stages, panels, workshops and experiences through keynote speaking, event emceeing, panel moderation and workshop facilitation.',
+    cta: 'Book Ciara J.',
+    href: '/speaking',
   },
   {
     name: 'The Branding Lab',
-    copy: 'Marketing and branding education, membership and interactive brand-building tools.',
-    href: 'https://lab.ciarajevans.com',
-    cta: 'Explore The Lab',
-    external: true,
-  },
-  {
-    name: 'CTRL. ALT. CREATE.',
-    copy: 'A co-founded creative community and experiential initiative.',
-    href: '/partnerships',
-    cta: 'Partner With Us',
+    pill: 'Coming Soon',
+    copy: 'A space for creatives and entrepreneurs to learn marketing, build their brands and put their ideas into action.',
+    cta: 'Explore The Branding Lab',
+    href: '/branding-lab',
   },
 ]
 
@@ -109,28 +111,58 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-24">
-        <div className="section-max-width px-6">
-          <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
-            The World of CJE
+      {/* THE WORLD OF CJE: identical to the homepage section */}
+      <section className="bg-[#F5F0E8] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-[clamp(20px,5vw,72px)]">
+          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">The World of CJE</p>
+          <h2 className="font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
+            More than one way to build with me.
           </h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2">
-            {VENTURES.map((venture) => (
-              <article key={venture.name} className="border border-[#111111]/10 p-8">
-                <h3 className="font-display text-2xl uppercase tracking-wide text-[#111111]">
-                  {venture.name}
+          <div className="mt-14 grid border-t border-[#ddd5c6] sm:grid-cols-2">
+            {PATHWAYS.map((pathway) => (
+              <article
+                key={pathway.name}
+                className="flex flex-col border-b border-[#ddd5c6] py-8 sm:p-[clamp(30px,4vw,52px)] sm:odd:border-r sm:odd:pl-0 sm:even:pr-0"
+              >
+                {pathway.pill ? (
+                  <span className="mb-[18px] inline-block self-start rounded-full border border-[#111111] bg-[#81D8D0] px-3.5 py-[7px] text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#111111]">
+                    {pathway.pill}
+                  </span>
+                ) : null}
+                <h3 className="font-display text-3xl uppercase tracking-wide text-[#111111]">
+                  {pathway.name}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#111111]/70">{venture.copy}</p>
+                {pathway.tagline ? (
+                  <p className="mb-0.5 mt-5 text-[1.05rem] font-semibold leading-[1.55] tracking-[0.01em] text-[#111111]">
+                    <span aria-hidden className="mb-3.5 block h-[3px] w-9 bg-[#81D8D0]" />
+                    Don&rsquo;t just host an event.{' '}
+                    <span className="bg-[linear-gradient(transparent_64%,#81D8D0_64%)] px-0.5">
+                      Give them an experience.
+                    </span>
+                  </p>
+                ) : null}
+                <p className="mb-6 mt-4 flex-1 text-[1.02rem] font-light leading-[1.7] text-[#5c5c58]">
+                  {pathway.copy}
+                </p>
                 <Link
-                  href={venture.href}
-                  target={venture.external ? '_blank' : undefined}
-                  rel={venture.external ? 'noopener noreferrer' : undefined}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#111111] underline decoration-[#81D8D0] decoration-2 underline-offset-4 hover:decoration-[#111111]"
+                  href={pathway.href}
+                  className="mt-auto inline-flex min-h-[36px] items-center gap-2 self-start border-b-2 border-[#81D8D0] pb-[5px] text-sm font-bold uppercase tracking-[0.1em] text-[#111111] hover:border-[#111111]"
                 >
-                  {venture.cta} <ArrowRight size={16} aria-hidden />
+                  {pathway.cta} <ArrowRight size={16} aria-hidden />
                 </Link>
               </article>
             ))}
+          </div>
+          <div className="mt-[38px] flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+            <p className="text-[1.08rem] font-light leading-[1.6] text-[#5c5c58]">
+              Want to sponsor, host, or support an experience?
+            </p>
+            <Link
+              href="/partner-with-us"
+              className="inline-flex min-h-[46px] shrink-0 items-center gap-2 bg-[#111111] px-[30px] py-[17px] text-[0.8rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2a2a2a]"
+            >
+              Partner With Us <ArrowRight size={16} aria-hidden />
+            </Link>
           </div>
         </div>
       </section>

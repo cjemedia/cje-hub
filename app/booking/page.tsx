@@ -14,11 +14,14 @@ const inquiryTypes: Record<string, string> = {
   speaking: 'Speaking Engagement',
   workshop: 'Workshop / Training',
   hosting: 'Event Hosting / Emcee',
+  panel_moderator: 'Panel Moderator',
+  panelist: 'Panelist',
   experience_curation: 'Experience Curation',
   website: 'Custom Website',
   brand: 'Brand Identity Consulting',
   creative: 'Creative Direction',
   lead_generation: 'Lead Generation Campaigns',
+  marketing_training: 'Marketing Professional Development Training',
   partnerships: 'Brand Partnerships',
   organization: 'Organization / Corporate Inquiry',
   coaching: '1:1 Coaching',
@@ -75,7 +78,8 @@ function BookingContent() {
   const [selectedTime, setSelectedTime] = useState<string>('')
   const [availableSlots, setAvailableSlots] = useState<string[]>([])
   const [loadingSlots, setLoadingSlots] = useState(false)
-  const [submitAsInquiry, setSubmitAsInquiry] = useState(inquiryParam === 'true')
+  // Checked by default so date/time stay hidden until unchecked; ?inquiry=true checks it too.
+  const [submitAsInquiry, setSubmitAsInquiry] = useState(inquiryParam !== 'false')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -184,7 +188,7 @@ function BookingContent() {
         setHoneypot('')
         setSelectedDate('')
         setSelectedTime('')
-        setSubmitAsInquiry(false)
+        setSubmitAsInquiry(true)
         setSelectedType(null)
       } catch (error: any) {
         setSubmitStatus('error')
@@ -240,7 +244,7 @@ function BookingContent() {
       setHoneypot('')
       setSelectedDate('')
       setSelectedTime('')
-      setSubmitAsInquiry(false)
+      setSubmitAsInquiry(true)
     } catch (error: any) {
       setSubmitStatus('error')
       setErrorMessage(error.message || 'Failed to create booking. Please try again.')
@@ -274,14 +278,18 @@ function BookingContent() {
               animate={{ opacity: 1, x: 0 }}
               className="lg:col-span-2 lg:sticky lg:top-24 h-fit order-1"
             >
-              <div className="relative h-[400px] sm:h-[550px] lg:h-[800px] rounded-xl sm:rounded-2xl overflow-hidden">
+              <div className="relative h-[400px] sm:h-[550px] md:h-[700px] lg:h-[800px] rounded-xl sm:rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/cje10.JPG"
+                  src="/images/dec31/booking-ciara.jpg"
                   alt="Ciara J. Evans - Let's Work Together"
                   fill
-                  className="object-cover"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-[57%_82%] scale-110 origin-[57%_100%] sm:scale-100 lg:scale-[1.65] lg:origin-[57%_74%]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent flex items-end justify-center pb-8 sm:pb-12">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/95 via-black/60 to-transparent" />
+                <div className="absolute inset-0 flex items-end justify-center pb-8 sm:pb-12">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

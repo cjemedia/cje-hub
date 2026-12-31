@@ -6,7 +6,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-dark-light text-white border-t border-white/10">
+    <footer className="bg-[#111111] text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
@@ -69,14 +69,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://lab.ciarajevans.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/branding-lab"
                   className="text-white/70 hover:text-accent transition-colors text-sm"
                 >
                   The Branding Lab
-                </a>
+                </Link>
               </li>
               <li>
                 <Link
@@ -84,22 +82,6 @@ export default function Footer() {
                   className="text-white/70 hover:text-accent transition-colors text-sm"
                 >
                   Partnerships
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
-                >
-                  Terms of Service
                 </Link>
               </li>
             </ul>
