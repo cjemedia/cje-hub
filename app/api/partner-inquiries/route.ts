@@ -62,13 +62,13 @@ export async function POST(request: NextRequest) {
     const phone = cleanString(body.phone, 50)
     const message = cleanString(body.message, 5000)
     const interests = Array.isArray(body.interests)
-      ? body.interests.filter(
+      ? [...new Set(body.interests.slice(0, 20))].filter(
           (item: unknown): item is string =>
             typeof item === 'string' && ALLOWED_INTERESTS.includes(item)
         )
       : []
 
-    if (!PARTNER_LABELS[partnerWith]) {
+    if (!Object.prototype.hasOwnProperty.call(PARTNER_LABELS, partnerWith)) {
       return NextResponse.json(
         { error: 'Tell us who you want to partner with.' },
         { status: 400 }
@@ -166,6 +166,9 @@ export async function POST(request: NextRequest) {
       html: emailHtml,
     })
 
+    if (!result.success) {
+      console.error('Partner inquiry email failed:', 'error' in result ? result.error : 'unknown error')
+    }
     if (!result.success && !stored) {
       return NextResponse.json(
         { error: 'Failed to send your inquiry. Please try again.' },

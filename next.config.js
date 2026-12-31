@@ -27,7 +27,7 @@ const nextConfig = {
   allowedDevOrigins: ['192.168.1.213', '192.168.2.66'],
   swcMinify: true,
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'production',
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
   },
   images: {
     remotePatterns: [

@@ -149,7 +149,7 @@ export async function POST(request: NextRequest) {
     try {
       const result = await sendEmail({
         to: 'media@ciarajevans.com',
-        subject: `New Branding Lab Waitlist Signup: ${fields.firstName} ${fields.lastName}`,
+        subject: `New Branding Lab Waitlist Signup: ${`${fields.firstName} ${fields.lastName}`.replace(/[\r\n]+/g, ' ')}`,
         html: emailHtml,
         replyTo: fields.email,
       })
@@ -173,7 +173,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    return NextResponse.json({ success: true, saved, emailed })
+    return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Branding Lab waitlist error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

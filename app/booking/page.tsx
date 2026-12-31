@@ -59,10 +59,10 @@ function BookingContent() {
   const initialType = useMemo(() => {
     if (!typeParam) return null
     const normalizedType = typeParam.trim().toLowerCase()
-    if (inquiryTypes[normalizedType]) {
+    if (Object.prototype.hasOwnProperty.call(inquiryTypes, normalizedType)) {
       return inquiryTypes[normalizedType]
     }
-    if (legacyInquiryTypeAliases[normalizedType]) {
+    if (Object.prototype.hasOwnProperty.call(legacyInquiryTypeAliases, normalizedType)) {
       return legacyInquiryTypeAliases[normalizedType]
     }
     const labelMatch = Object.values(inquiryTypes).find(

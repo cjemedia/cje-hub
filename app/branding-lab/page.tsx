@@ -85,13 +85,13 @@ export default function BrandingLabComingSoonPage() {
             <div className="relative mx-auto w-full max-w-md lg:max-w-none">
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/15">
                 <Image
-                  src="/images/cje2.JPEG"
+                  src="/images/dec31/branding-lab-portrait.jpg"
                   alt="Ciara J. Evans, founder of The Branding Lab"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   quality={90}
-                  className="origin-top scale-[1.15] object-cover object-top"
+                  className="object-cover"
                 />
               </div>
             </div>
