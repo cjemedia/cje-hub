@@ -49,10 +49,10 @@ export default function BrandingLabComingSoonPage() {
       <Navigation />
 
       {/* HERO */}
-      <section className="relative bg-[#111111] pt-36 sm:pt-44">
+      <section className="relative bg-[#111111] pb-16 pt-36 sm:pt-44 lg:pb-24">
         <div className="section-max-width px-6">
-          <div className="grid items-end gap-10 lg:grid-cols-2">
-            <div className="pb-16 lg:pb-24">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
               <p className={`${script.className} text-5xl leading-tight text-[#81D8D0] sm:text-6xl`}>
                 coming soon
               </p>
