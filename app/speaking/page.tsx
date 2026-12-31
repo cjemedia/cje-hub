@@ -132,7 +132,7 @@ const STAGES = [
     role: 'Guest Speaker',
     image: '/portfolio/pro-football-hall-of-fame-logo.png',
     alt: 'Pro Football Hall of Fame logo',
-    imageClassName: 'object-contain p-8 sm:p-10',
+    imageClassName: 'object-cover',
     metric: '400+',
     metricLabel: 'Students in attendance',
   },

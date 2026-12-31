@@ -18,9 +18,9 @@ export default function CategoryProjects({ category }: { category: PortfolioCate
   if (visible.length === 0) return null
 
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div className="grid gap-7 md:grid-cols-2">
       {visible.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+        <ProjectCard key={project.slug} project={project} variant="experiences" />
       ))}
     </div>
   )

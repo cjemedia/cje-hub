@@ -26,10 +26,10 @@ function LogoTrack({ hidden = false }: { hidden?: boolean }) {
   return (
     <ul
       aria-hidden={hidden || undefined}
-      className="flex shrink-0 items-center gap-11 pr-11 sm:gap-[72px] sm:pr-[72px]"
+      className="flex shrink-0 items-center gap-[clamp(44px,5.5vw,84px)] pr-[clamp(44px,5.5vw,84px)]"
     >
       {PARTNER_LOGOS.map((logo) => (
-        <li key={logo.src} className="relative h-[54px] w-32 shrink-0 sm:h-[66px] sm:w-[158px]">
+        <li key={logo.src} className="relative h-[54px] w-32 shrink-0 min-[641px]:h-[66px] min-[641px]:w-[158px]">
           <Image
             src={logo.src}
             alt={hidden ? '' : logo.alt}
@@ -49,7 +49,7 @@ export default function CredibilityStrip() {
   return (
     <section
       aria-label="Brands Ciara J. has worked with"
-      className="overflow-hidden border-b border-[#ddd5c6] bg-[#F5F0E8] py-5 sm:py-[26px]"
+      className="overflow-hidden border-b border-[#ddd5c6] bg-[#F5F0E8] py-5 min-[641px]:py-[26px]"
     >
       <div className="partner-marquee-track flex w-max">
         <LogoTrack />

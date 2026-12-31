@@ -38,14 +38,15 @@ export default function PartnershipsPage() {
       <section className="bg-[#111111] pb-20 pt-40 sm:pt-48">
         <div className="section-max-width px-6">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">
-            Sponsors &middot; Vendors &middot; Partners
+            Sponsors &middot; Vendors
           </p>
           <h1 className="font-display text-5xl uppercase tracking-wide text-white sm:text-6xl">
             Partner With Us
           </h1>
-          <p className="mt-6 max-w-4xl text-balance text-lg leading-relaxed text-white/70">
+          <p className="mt-6 max-w-4xl text-lg leading-relaxed text-white/70">
             Sponsor an experience, host one in your space, support the details, or bring your
-            brand into the room as a vendor. Tell us how you want to partner and let&rsquo;s build!
+            brand into the room as a vendor. Tell us how you want to partner{' '}
+            <span className="whitespace-nowrap">and let&rsquo;s build!</span>
           </p>
         </div>
       </section>
@@ -58,7 +59,9 @@ export default function PartnershipsPage() {
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {WAYS_TO_PARTNER.map((way) => (
               <article key={way.title} className="border-t-4 border-[#81D8D0] bg-white p-8">
-                <way.icon size={32} className="text-[#111111]" aria-hidden />
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#81D8D0] text-[#111111]">
+                  <way.icon size={24} aria-hidden />
+                </span>
                 <h3 className="mt-6 font-display text-2xl uppercase tracking-wide text-[#111111]">
                   {way.title}
                 </h3>

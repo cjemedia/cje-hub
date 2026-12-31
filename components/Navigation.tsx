@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -17,6 +17,7 @@ export default function Navigation() {
   const [servicesOpen, setServicesOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const servicesButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,8 +43,9 @@ export default function Navigation() {
     { href: '/partnerships', label: 'Partnerships' },
   ]
 
-  const desktopLinkClass =
-    'text-[13px] 2xl:text-sm text-white/80 hover:text-white font-medium transition-colors relative group whitespace-nowrap'
+  const focusClass =
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black'
+  const desktopLinkClass = `text-[13px] 2xl:text-sm text-white/80 hover:text-accent font-body font-medium transition-colors relative group whitespace-nowrap rounded-sm ${focusClass}`
 
   const renderDesktopLink = (item: NavItem) => (
     <Link
@@ -65,7 +67,7 @@ export default function Navigation() {
       target={item.external ? '_blank' : undefined}
       rel={item.external ? 'noopener noreferrer' : undefined}
       onClick={() => setIsOpen(false)}
-      className={`block text-white/80 hover:text-white font-medium transition-colors py-2 ${
+      className={`block text-white/80 hover:text-accent font-body font-medium transition-colors py-2 rounded-sm ${focusClass} ${
         indented ? 'pl-4' : ''
       }`}
     >
@@ -75,15 +77,19 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 font-body transition-all duration-300 ${
         scrolled
-          ? 'bg-[#111111]/95 backdrop-blur-sm shadow-sm border-b border-white/10'
-          : 'bg-[#111111]'
+          ? 'bg-black/95 backdrop-blur-sm shadow-sm border-b border-white/10'
+          : 'bg-black'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-24 md:h-28">
-          <Link href="/" className="group shrink-0" aria-label="The CJE Experience - Home">
+          <Link
+            href="/"
+            className={`group relative block h-24 w-[190px] shrink-0 overflow-hidden rounded-sm md:h-28 md:w-[230px] ${focusClass}`}
+            aria-label="The CJE Experience - Home"
+          >
             <Image
               src="/images/cje-logo.png"
               alt="The CJE Experience"
@@ -91,7 +97,7 @@ export default function Navigation() {
               height={500}
               priority
               quality={85}
-              className="h-24 md:h-32 xl:h-36 w-auto max-w-[220px] md:max-w-[260px] xl:max-w-[300px] transition-opacity group-hover:opacity-80 brightness-0 invert"
+              className="absolute left-1/2 top-1/2 h-36 w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain transition-opacity group-hover:opacity-80 brightness-0 invert md:h-44"
             />
           </Link>
 
@@ -102,13 +108,25 @@ export default function Navigation() {
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setServicesOpen(false)
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  setServicesOpen(false)
+                  servicesButtonRef.current?.focus()
+                }
+              }}
             >
               <button
+                ref={servicesButtonRef}
                 type="button"
                 aria-haspopup="true"
                 aria-expanded={servicesOpen}
+                aria-controls="services-menu"
                 onClick={() => setServicesOpen((open) => !open)}
-                onFocus={() => setServicesOpen(true)}
                 className={`${desktopLinkClass} inline-flex items-center gap-1`}
               >
                 Explore Our Services
@@ -122,13 +140,13 @@ export default function Navigation() {
               </button>
               {servicesOpen && (
                 <div className="absolute left-0 top-full pt-3">
-                  <div className="min-w-[220px] rounded-lg border border-white/10 bg-dark/95 py-2 shadow-lg backdrop-blur-sm">
+                  <div id="services-menu" className="min-w-[220px] rounded-lg border border-white/10 bg-black/95 py-2 shadow-lg backdrop-blur-sm">
                     {serviceItems.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => setServicesOpen(false)}
-                        className="block whitespace-nowrap px-4 py-2.5 text-[13px] 2xl:text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
+                        className={`block whitespace-nowrap px-4 py-2.5 text-[13px] 2xl:text-sm font-body font-medium text-white/80 transition-colors hover:bg-accent/10 hover:text-accent ${focusClass}`}
                       >
                         {item.label}
                       </Link>
@@ -140,13 +158,13 @@ export default function Navigation() {
             {secondaryItems.map(renderDesktopLink)}
             <Link
               href="/hub/dashboard"
-              className="border border-white/20 text-white px-4 2xl:px-6 py-2.5 rounded-lg text-[13px] 2xl:text-sm font-semibold hover:border-white/40 hover:bg-white/5 transition-all h-[44px] min-h-[44px] flex items-center justify-center whitespace-nowrap box-border"
+              className={`border border-white/20 text-white px-4 2xl:px-6 py-2.5 rounded-lg text-[13px] 2xl:text-sm font-body font-semibold hover:border-accent hover:text-accent hover:bg-accent/10 transition-all h-[44px] min-h-[44px] flex items-center justify-center whitespace-nowrap box-border ${focusClass}`}
             >
               Client Portal
             </Link>
             <Link
               href="/booking?inquiry=true"
-              className="bg-accent text-dark px-4 2xl:px-6 py-2.5 rounded-lg text-[13px] 2xl:text-sm font-semibold shadow-lg hover:opacity-90 transition-all h-[44px] min-h-[44px] flex items-center justify-center whitespace-nowrap box-border"
+              className={`bg-accent text-black px-4 2xl:px-6 py-2.5 rounded-lg text-[13px] 2xl:text-sm font-body font-semibold shadow-lg hover:bg-primary-tiffany-dark transition-all h-[44px] min-h-[44px] flex items-center justify-center whitespace-nowrap box-border ${focusClass}`}
             >
               Let&rsquo;s Work Together
             </Link>
@@ -155,8 +173,9 @@ export default function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="xl:hidden text-white hover:text-accent transition-colors"
+            className={`xl:hidden rounded-sm p-2 text-white hover:text-accent transition-colors ${focusClass}`}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -170,7 +189,7 @@ export default function Navigation() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden bg-dark-light border-t border-white/10"
+            className="xl:hidden bg-black border-t border-white/10"
           >
             <div className="px-4 py-6 space-y-4">
               {primaryItems.map((item) => renderMobileLink(item))}
@@ -179,7 +198,7 @@ export default function Navigation() {
                   type="button"
                   aria-expanded={mobileServicesOpen}
                   onClick={() => setMobileServicesOpen((open) => !open)}
-                  className="flex w-full items-center justify-between py-2 font-medium text-white/80 transition-colors hover:text-white"
+                  className={`flex w-full items-center justify-between rounded-sm py-2 font-body font-medium text-white/80 transition-colors hover:text-accent ${focusClass}`}
                 >
                   Explore Our Services
                   <ChevronDown
@@ -197,14 +216,14 @@ export default function Navigation() {
               <Link
                 href="/hub/dashboard"
                 onClick={() => setIsOpen(false)}
-                className="block border border-white/20 text-white px-4 py-2.5 rounded-lg text-sm font-semibold text-center mt-4 hover:border-white/40 hover:bg-white/5 transition-all"
+                className={`block border border-white/20 text-white px-4 py-2.5 rounded-lg text-sm font-body font-semibold text-center mt-4 hover:border-accent hover:text-accent hover:bg-accent/10 transition-all ${focusClass}`}
               >
                 Client Portal
               </Link>
               <Link
                 href="/booking?inquiry=true"
                 onClick={() => setIsOpen(false)}
-                className="block bg-accent text-dark px-4 py-2.5 rounded-lg text-sm font-semibold text-center mt-4"
+                className={`block bg-accent text-black px-4 py-2.5 rounded-lg text-sm font-body font-semibold text-center mt-4 hover:bg-primary-tiffany-dark transition-colors ${focusClass}`}
               >
                 Let&rsquo;s Work Together
               </Link>

@@ -73,7 +73,7 @@ export default function BrandingLabWaitlistPage() {
               <ol className="mt-12 divide-y divide-[#111111]/10 border-y border-[#111111]/10">
                 {STEPS.map((step) => (
                   <li key={step.number} className="flex gap-6 py-8">
-                    <span className="font-display text-4xl leading-none text-[#111111]/30">
+                    <span className="font-display text-4xl leading-none text-[#81D8D0]">
                       {step.number}
                     </span>
                     <div>

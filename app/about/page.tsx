@@ -47,19 +47,19 @@ export default function AboutPage() {
       <Navigation />
 
       <section className="bg-[#111111] pt-40 pb-20 sm:pt-48">
-        <div className="section-max-width px-6">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">About</p>
-          <h1 className="font-display text-5xl sm:text-6xl uppercase tracking-wide text-white">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+          <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-[#81D8D0]">About</p>
+          <h1 className="font-display text-5xl font-semibold uppercase leading-none tracking-[0.025em] text-white sm:text-6xl">
             About Ciara J. Evans
           </h1>
-          <p className="mt-4 font-display text-2xl sm:text-3xl uppercase tracking-wide text-[#81D8D0]">
+          <p className="mt-4 font-display text-2xl font-semibold uppercase leading-[1.2] tracking-[0.025em] text-[#81D8D0] sm:text-3xl">
             Cool girls have cool jobs.
           </p>
         </div>
       </section>
 
       <section className="py-16 sm:py-24">
-        <div className="section-max-width px-6">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
           <div className="grid items-start gap-12 lg:grid-cols-2">
             <div className="relative h-[520px] overflow-hidden lg:h-[640px]">
               <Image
@@ -71,7 +71,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="space-y-5 text-lg leading-relaxed text-[#111111]/80">
+            <div className="space-y-5 text-lg font-normal leading-[1.625] text-[#111111]/80">
               <p>
                 Ciara J. Evans is a Houston-based marketing strategist, speaker, creative
                 entrepreneur, and founder. For more than a decade she has helped brands,
@@ -97,12 +97,12 @@ export default function AboutPage() {
                 theirs, with strategy, storytelling, and experiences that actually move people
                 to action.
               </p>
-              <blockquote className="border-l-4 border-[#81D8D0] py-2 pl-6 font-display text-2xl uppercase tracking-wide text-[#111111]">
+              <blockquote className="border-l-4 border-[#81D8D0] py-2 pl-6 font-display text-2xl font-semibold uppercase leading-[1.2] tracking-[0.025em] text-[#111111]">
                 Where creativity meets strategy.
               </blockquote>
               <Link
                 href="/booking?inquiry=true"
-                className="inline-flex items-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[46px] items-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-[0.025em] text-white transition-colors hover:bg-[#2a2a2a]"
               >
                 Let&rsquo;s Work Together <ArrowRight size={16} aria-hidden />
               </Link>
@@ -112,28 +112,28 @@ export default function AboutPage() {
       </section>
 
       {/* THE WORLD OF CJE: identical to the homepage section */}
-      <section className="bg-[#F5F0E8] py-20 sm:py-28">
+      <section className="bg-[#F5F0E8] py-[clamp(64px,9vw,110px)]">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-[clamp(20px,5vw,72px)]">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#111111]/50">The World of CJE</p>
-          <h2 className="font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
+          <p className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.34em] text-[#8a8378]"><span aria-hidden className="h-[3px] w-9 bg-[#81D8D0]" />The World of CJE</p>
+          <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold uppercase leading-[1.02] tracking-[0.01em] text-[#111111]">
             More than one way to build with me.
           </h2>
-          <div className="mt-14 grid border-t border-[#ddd5c6] sm:grid-cols-2">
+          <div className="mt-14 grid border-t border-[#ddd5c6] min-[761px]:grid-cols-2">
             {PATHWAYS.map((pathway) => (
               <article
                 key={pathway.name}
-                className="flex flex-col border-b border-[#ddd5c6] py-8 sm:p-[clamp(30px,4vw,52px)] sm:odd:border-r sm:odd:pl-0 sm:even:pr-0"
+                className="flex flex-col border-b border-[#ddd5c6] py-8 min-[761px]:p-[clamp(30px,4vw,52px)] min-[761px]:odd:border-r min-[761px]:odd:pl-0 min-[761px]:even:pr-0"
               >
                 {pathway.pill ? (
                   <span className="mb-[18px] inline-block self-start rounded-full border border-[#111111] bg-[#81D8D0] px-3.5 py-[7px] text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#111111]">
                     {pathway.pill}
                   </span>
                 ) : null}
-                <h3 className="font-display text-3xl uppercase tracking-wide text-[#111111]">
+                <h3 className="font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold uppercase leading-[1.02] tracking-[0.01em] text-[#111111]">
                   {pathway.name}
                 </h3>
                 {pathway.tagline ? (
-                  <p className="mb-0.5 mt-5 text-[1.05rem] font-semibold leading-[1.55] tracking-[0.01em] text-[#111111]">
+                  <p className="mb-0.5 mt-5 text-[1.05rem] font-semibold leading-[1.55] tracking-[0.01em] text-[#111111] lg:whitespace-nowrap">
                     <span aria-hidden className="mb-3.5 block h-[3px] w-9 bg-[#81D8D0]" />
                     Don&rsquo;t just host an event.{' '}
                     <span className="bg-[linear-gradient(transparent_64%,#81D8D0_64%)] px-0.5">
@@ -146,7 +146,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href={pathway.href}
-                  className="mt-auto inline-flex min-h-[36px] items-center gap-2 self-start border-b-2 border-[#81D8D0] pb-[5px] text-sm font-bold uppercase tracking-[0.1em] text-[#111111] hover:border-[#111111]"
+                  className="mt-auto inline-flex min-h-[36px] items-center gap-2 self-start border-b-2 border-[#81D8D0] pb-[5px] text-[0.8rem] font-bold uppercase tracking-[0.1em] text-[#111111] hover:border-[#111111]"
                 >
                   {pathway.cta} <ArrowRight size={16} aria-hidden />
                 </Link>

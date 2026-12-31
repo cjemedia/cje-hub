@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 export type PartnerChoice = 'experiences' | 'ctrl' | 'both'
 
@@ -28,6 +28,8 @@ interface SubmittedSummary {
   name: string
   organization: string
   email: string
+  phone: string
+  message: string
 }
 
 const inputClasses =
@@ -86,6 +88,10 @@ export default function PartnerForm({
       setError('Name, organization, and email are required.')
       return
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Please enter a valid email address.')
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -114,6 +120,8 @@ export default function PartnerForm({
         name: name.trim(),
         organization: organization.trim(),
         email: email.trim(),
+        phone: phone.trim(),
+        message: message.trim(),
       })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
@@ -125,7 +133,9 @@ export default function PartnerForm({
   if (submitted) {
     return (
       <div className="bg-white p-8 sm:p-12">
-        <CheckCircle2 size={40} className="text-[#111111]" aria-hidden />
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#81D8D0] text-[#111111]">
+          <Check size={22} aria-hidden />
+        </span>
         <h2 className="mt-6 font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
           We got it.
         </h2>
@@ -148,6 +158,22 @@ export default function PartnerForm({
               {submitted.name}, {submitted.organization} ({submitted.email})
             </dd>
           </div>
+          {submitted.phone ? (
+            <div>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]">
+                Phone
+              </dt>
+              <dd>{submitted.phone}</dd>
+            </div>
+          ) : null}
+          {submitted.message ? (
+            <div>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]">
+                Message
+              </dt>
+              <dd>{submitted.message}</dd>
+            </div>
+          ) : null}
         </dl>
         <button
           type="button"
@@ -165,6 +191,9 @@ export default function PartnerForm({
       <h2 className="font-display text-4xl uppercase tracking-wide text-[#111111] sm:text-5xl">
         Get in the room.
       </h2>
+      <p className="mt-3 text-base leading-relaxed text-[#111111]/70">
+        Tell us how you want to partner. <span aria-hidden>*</span> Required.
+      </p>
 
       <fieldset className="mt-10">
         <legend className={labelClasses}>I want to partner with *</legend>
@@ -178,7 +207,7 @@ export default function PartnerForm({
                 htmlFor={id}
                 className={`flex cursor-pointer items-center gap-3 border px-4 py-3 text-base transition-colors ${
                   selected
-                    ? 'border-[#111111] bg-[#bfe5ef] text-[#111111]'
+                    ? 'border-[#81D8D0] bg-[#bfe5ef] text-[#111111]'
                     : 'border-[#111111]/20 bg-white text-[#111111]/80 hover:border-[#111111]/50'
                 }`}
               >
@@ -190,7 +219,7 @@ export default function PartnerForm({
                   checked={selected}
                   onChange={() => setPartnerWith(option.value)}
                   required
-                  className="h-4 w-4 shrink-0 accent-[#111111]"
+                  className="h-4 w-4 shrink-0 accent-[#81D8D0]"
                 />
                 {option.label}
               </label>
@@ -211,7 +240,7 @@ export default function PartnerForm({
                 htmlFor={id}
                 className={`flex cursor-pointer items-center gap-3 border px-4 py-3 text-base transition-colors ${
                   selected
-                    ? 'border-[#111111] bg-[#bfe5ef] text-[#111111]'
+                    ? 'border-[#81D8D0] bg-[#bfe5ef] text-[#111111]'
                     : 'border-[#111111]/20 bg-white text-[#111111]/80 hover:border-[#111111]/50'
                 }`}
               >
@@ -221,7 +250,7 @@ export default function PartnerForm({
                   value={option}
                   checked={selected}
                   onChange={() => toggleInterest(option)}
-                  className="h-4 w-4 shrink-0 accent-[#111111]"
+                  className="h-4 w-4 shrink-0 accent-[#81D8D0]"
                 />
                 {option}
               </label>
@@ -275,7 +304,8 @@ export default function PartnerForm({
         </div>
         <div>
           <label htmlFor={`${uid}-phone`} className={labelClasses}>
-            Phone
+            Phone{' '}
+            <span className="font-normal normal-case text-[#111111]/50">(optional)</span>
           </label>
           <input
             id={`${uid}-phone`}
@@ -290,7 +320,8 @@ export default function PartnerForm({
 
       <div className="mt-6">
         <label htmlFor={`${uid}-message`} className={labelClasses}>
-          Message
+          Message{' '}
+          <span className="font-normal normal-case text-[#111111]/50">(optional)</span>
         </label>
         <textarea
           id={`${uid}-message`}
@@ -323,7 +354,7 @@ export default function PartnerForm({
       <button
         type="submit"
         disabled={submitting}
-        className="mt-8 inline-flex items-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-8 inline-flex items-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#81D8D0] hover:text-[#111111] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting ? 'Sending...' : 'Send Partner Inquiry'}
         <ArrowRight size={16} aria-hidden />

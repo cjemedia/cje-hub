@@ -137,17 +137,30 @@ function BookingContent() {
   }, [selectedDate])
 
 
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
+  const isFormComplete = Boolean(
+    selectedType &&
+      formData.name.trim() &&
+      isValidEmail &&
+      (submitAsInquiry ||
+        (selectedDate && !isWeekend(selectedDate) && selectedTime))
+  )
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
-    if (!selectedType || !formData.name || !formData.email) {
-      setErrorMessage('Please fill in all required fields')
+
+    if (!isFormComplete) {
+      setErrorMessage(
+        submitAsInquiry
+          ? 'Please fill in all required fields'
+          : 'Please complete every required field and select a weekday date and time'
+      )
       setSubmitStatus('error')
       return
     }
 
-    // If submitting as inquiry (no date/time), use contact API
-    if (submitAsInquiry || !selectedDate || !selectedTime) {
+    // Inquiry mode uses the contact API; booking mode never falls back to it.
+    if (submitAsInquiry) {
       setIsSubmitting(true)
       setSubmitStatus('idle')
       setErrorMessage('')
@@ -245,6 +258,7 @@ function BookingContent() {
       setSelectedDate('')
       setSelectedTime('')
       setSubmitAsInquiry(true)
+      setSelectedType(null)
     } catch (error: any) {
       setSubmitStatus('error')
       setErrorMessage(error.message || 'Failed to create booking. Please try again.')
@@ -266,10 +280,10 @@ function BookingContent() {
   }
 
   return (
-    <main className="min-h-screen bg-dark overflow-x-hidden">
+    <main className="min-h-screen bg-dark font-body overflow-x-hidden">
       <Navigation />
 
-      <section className="min-h-screen pt-32 pb-8 sm:pt-12 sm:pb-12 md:pt-16 md:pb-16 lg:py-section">
+      <section className="min-h-screen pt-32 pb-8 sm:pt-36 sm:pb-12 md:pt-36 md:pb-16 lg:py-section">
         <div className="section-max-width">
           <div className="grid lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-12">
             {/* Left Column - Image & Hero */}
@@ -285,7 +299,7 @@ function BookingContent() {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-[57%_82%] scale-110 origin-[57%_100%] sm:scale-100 lg:scale-[1.65] lg:origin-[57%_74%]"
+                  className="object-cover object-[57%_85%] lg:scale-[1.45] lg:origin-[57%_67%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/95 via-black/60 to-transparent" />
@@ -296,9 +310,9 @@ function BookingContent() {
                     transition={{ delay: 0.3 }}
                     className="text-center px-4 sm:px-8"
                   >
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-white mb-4">
+                    <p className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-semibold uppercase tracking-[0.04em] text-white mb-4">
                       Let&apos;s Work Together
-                    </h1>
+                    </p>
                     <p className="text-white/80 text-sm sm:text-base max-w-md mx-auto">
                       Schedule a consultation and let&apos;s discuss how we can bring your vision to life.
                     </p>
@@ -314,11 +328,13 @@ function BookingContent() {
               className="lg:col-span-3 order-2"
             >
               <div className="mb-6 sm:mb-8 pt-8 sm:pt-12 md:pt-8 lg:pt-8">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 sm:mb-4">
+                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-semibold uppercase tracking-[0.04em] text-white mb-3 sm:mb-4">
                   Book a Consultation
                 </h1>
                 <p className="text-sm sm:text-base lg:text-lg text-white/80">
-                  Select your preferred date and time, then share a bit about your project.
+                  {submitAsInquiry
+                    ? 'Share a bit about your project and we will follow up with next steps.'
+                    : 'Select your preferred date and time, then share a bit about your project.'}
                 </p>
               </div>
 
@@ -332,7 +348,7 @@ function BookingContent() {
                   <div className="flex items-start gap-4 mb-6">
                     <CheckCircle className="text-accent flex-shrink-0 mt-1" size={20} />
                     <div>
-                      <h3 className="text-xl font-light text-white mb-3">
+                      <h3 className="font-display text-2xl font-medium uppercase tracking-[0.04em] text-white mb-3">
                         {bookingDetails.type === 'Inquiry' ? 'Inquiry Submitted' : 'Booking Confirmed'}
                       </h3>
                       <p className="text-white/60 text-sm mb-6 leading-relaxed">
@@ -358,7 +374,7 @@ function BookingContent() {
                               href={bookingDetails.calendarLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-accent hover:text-accent/80 text-sm font-light border-b border-accent/30 hover:border-accent transition-colors"
+                              className="inline-flex items-center gap-2 rounded-sm text-accent hover:text-white text-sm border-b border-accent/30 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                             >
                               <Calendar size={16} />
                               Add to Calendar
@@ -381,7 +397,7 @@ function BookingContent() {
                   <div className="flex items-start gap-3">
                     <AlertCircle className="text-red-500 flex-shrink-0 mt-0.5" size={18} />
                     <div>
-                      <h3 className="text-lg font-light text-white mb-1">Booking Failed</h3>
+                      <h3 className="font-display text-xl font-medium uppercase tracking-[0.04em] text-white mb-1">Booking Failed</h3>
                       <p className="text-white/60 text-sm">{errorMessage}</p>
                     </div>
                   </div>
@@ -404,7 +420,7 @@ function BookingContent() {
                           setSelectedTime('')
                         }
                       }}
-                      className="w-4 h-4 accent-accent cursor-pointer"
+                      className="w-4 h-4 accent-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
                     />
                     <label htmlFor="submit-as-inquiry" className="text-white/70 text-sm cursor-pointer">
                       Not ready to select a date? Check this box and complete the contact form.
@@ -413,14 +429,15 @@ function BookingContent() {
 
                   {/* 1. Inquiry Type */}
                   <div className="border-b border-white/10 pb-6">
-                    <label className="block text-white/60 text-xs uppercase tracking-wider mb-3">
+                    <label htmlFor="inquiry-type" className="block text-white/60 text-xs uppercase tracking-wider mb-3">
                       1. Inquiry Type
                     </label>
-                    <div className="relative">
+                    <div className="group relative">
                       <select
+                        id="inquiry-type"
                         value={selectedType || ''}
                         onChange={(e) => setSelectedType(e.target.value)}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 pr-8 text-white text-lg focus:outline-none focus:border-accent transition-colors appearance-none cursor-pointer"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 pr-8 text-white text-lg focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors appearance-none cursor-pointer"
                         required
                       >
                         <option value="" className="bg-dark">Select inquiry type...</option>
@@ -431,7 +448,7 @@ function BookingContent() {
                         ))}
                       </select>
                       <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
-                        <svg className="w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" className="w-4 h-4 text-accent transition-colors group-focus-within:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                       </div>
@@ -441,7 +458,7 @@ function BookingContent() {
                   {/* 2. Select Date */}
                   {!submitAsInquiry && (
                   <div className="border-b border-white/10 pb-6">
-                    <label className="block text-white/60 text-xs uppercase tracking-wider mb-4">
+                    <label htmlFor="date-picker" className="block text-white/60 text-xs uppercase tracking-wider mb-4">
                       2. Select Date
                     </label>
                     
@@ -461,7 +478,7 @@ function BookingContent() {
                             }
                           }
                         }}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-4 text-white text-lg font-light focus:outline-none focus:border-accent transition-colors cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:opacity-60 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-4 text-white text-lg font-light focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:opacity-60 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
                         style={{ fontSize: '16px', colorScheme: 'dark' }}
                         required
                       />
@@ -477,9 +494,9 @@ function BookingContent() {
                   {!submitAsInquiry && selectedDate && !isWeekend(selectedDate) && (
                     <div className="border-b border-white/10 pb-6">
                       <div className="flex items-center justify-between mb-4">
-                        <label className="block text-white/60 text-xs uppercase tracking-wider">
+                        <span id="select-time-label" className="block text-white/60 text-xs uppercase tracking-wider">
                           3. Select Time
-                        </label>
+                        </span>
                         <span className="text-white/40 text-xs">
                           All times in Central Time (CT)
                         </span>
@@ -494,16 +511,17 @@ function BookingContent() {
                           ))}
                         </div>
                       ) : availableSlots.length > 0 ? (
-                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                        <div role="group" aria-labelledby="select-time-label" className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                           {availableSlots.map((slot) => (
                             <button
                               key={slot}
                               type="button"
+                              aria-pressed={selectedTime === slot}
                               onClick={() => setSelectedTime(slot)}
-                              className={`h-10 rounded-sm font-light text-sm transition-all ${
+                              className={`h-10 rounded-sm font-body text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark ${
                                 selectedTime === slot
-                                  ? 'bg-accent text-dark border border-accent'
-                                  : 'bg-transparent text-white/70 border border-white/10 hover:border-white/30 hover:text-white'
+                                  ? 'bg-accent text-black border border-accent font-semibold'
+                                  : 'bg-transparent text-white/70 border border-white/10 hover:border-accent hover:text-accent'
                               }`}
                             >
                               {slot}
@@ -515,7 +533,7 @@ function BookingContent() {
                       )}
                       <p className="text-white/50 text-sm mt-4">
                         Don't see a time that works?{' '}
-                        <a href="mailto:media@ciarajevans.com" className="text-accent hover:text-accent/80 underline">
+                        <a href="mailto:media@ciarajevans.com" className="rounded-sm text-accent underline transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                           Contact us
                         </a>{' '}
                         to request a different time.
@@ -525,47 +543,76 @@ function BookingContent() {
 
                   {/* 4. Your Details */}
                   <div className="border-b border-white/10 pb-6">
-                    <label className="block text-white/60 text-xs uppercase tracking-wider mb-6">
-                      4. Your Details
-                    </label>
+                    <span className="block text-white/60 text-xs uppercase tracking-wider mb-6">
+                      {submitAsInquiry ? '2. Your Details' : '4. Your Details'}
+                    </span>
                     <div className="space-y-6">
-                      <input
+                      <div>
+                        <label htmlFor="full-name" className="sr-only">Full Name</label>
+                        <input
+                        id="full-name"
+                        name="name"
+                        autoComplete="name"
                         type="text"
                         placeholder="Full Name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent transition-colors"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors"
                         required
                       />
-                      <input
+                      </div>
+                      <div>
+                        <label htmlFor="email-address" className="sr-only">Email Address</label>
+                        <input
+                        id="email-address"
+                        name="email"
+                        autoComplete="email"
                         type="email"
                         placeholder="Email Address"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent transition-colors"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors"
                         required
                       />
-                      <input
+                      </div>
+                      <div>
+                        <label htmlFor="phone" className="sr-only">Phone</label>
+                        <input
+                        id="phone"
+                        name="phone"
+                        autoComplete="tel"
                         type="tel"
                         placeholder="Phone (optional)"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent transition-colors"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors"
                       />
-                      <input
+                      </div>
+                      <div>
+                        <label htmlFor="company" className="sr-only">Business/Company Name</label>
+                        <input
+                        id="company"
+                        name="company"
+                        autoComplete="organization"
                         type="text"
                         placeholder="Business/Company Name (optional)"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent transition-colors"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors"
                       />
-                      <textarea
+                      </div>
+                      <div>
+                        <label htmlFor="project-notes" className="sr-only">Tell us about your project</label>
+                        <textarea
+                        id="project-notes"
+                        name="notes"
                         placeholder="Tell us about your project (optional)"
                         value={formData.notes}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                         rows={4}
-                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent transition-colors resize-none"
+                        className="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white text-lg placeholder-white/30 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition-colors resize-none"
                       />
+                      </div>
                       {/* Honeypot field to catch bots */}
                       <input
                         type="text"
@@ -577,12 +624,13 @@ function BookingContent() {
                         autoComplete="off"
                         aria-hidden="true"
                       />
-                      <label className="flex items-start gap-3 cursor-pointer pt-2">
+                      <label htmlFor="subscribe-updates" className="flex items-start gap-3 cursor-pointer pt-2">
                         <input
+                          id="subscribe-updates"
                           type="checkbox"
                           checked={subscribe}
                           onChange={(e) => setSubscribe(e.target.checked)}
-                          className="mt-1 w-4 h-4 accent-accent cursor-pointer"
+                          className="mt-1 w-4 h-4 accent-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
                         />
                         <span className="text-white/70 text-sm">
                           Keep me updated on events and offerings
@@ -595,8 +643,8 @@ function BookingContent() {
                   <div className="pt-6">
                     <button
                       type="submit"
-                      disabled={isSubmitting || !selectedType || !formData.name || !formData.email}
-                      className="w-full bg-accent text-dark px-0 py-4 text-sm uppercase tracking-wider font-light hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      disabled={isSubmitting || !isFormComplete}
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-4 font-body text-sm font-semibold uppercase tracking-wider text-black shadow-lg transition-colors hover:bg-primary-tiffany-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
                     >
                       {isSubmitting ? (
                         <>
@@ -627,14 +675,14 @@ function BookingContent() {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-sm sm:text-base">
                   <a
                     href="mailto:media@ciarajevans.com"
-                    className="text-accent hover:text-accent/80 font-semibold break-all"
+                    className="rounded-sm text-accent hover:text-white font-semibold break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     media@ciarajevans.com
                   </a>
                   <span className="text-white/40 hidden sm:inline">•</span>
                   <a
                     href="tel:7737278262"
-                    className="text-accent hover:text-accent/80 font-semibold"
+                    className="rounded-sm text-accent hover:text-white font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     (773) 727-8262
                   </a>
@@ -654,7 +702,7 @@ export default function BookingPage() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-dark">
+        <main className="min-h-screen bg-dark font-body">
           <Navigation />
           <div className="min-h-screen flex items-center justify-center">
             <div className="text-white/70">Loading...</div>

@@ -76,7 +76,7 @@ export default function BrandingLabComingSoonPage() {
                 </Link>
                 <Link
                   href="/branding"
-                  className="inline-flex items-center gap-2 border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-white"
+                  className="inline-flex items-center gap-2 border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-[#81D8D0] hover:text-[#81D8D0]"
                 >
                   Work With Ciara J. Now
                 </Link>
@@ -91,7 +91,7 @@ export default function BrandingLabComingSoonPage() {
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   quality={90}
-                  className="object-cover"
+                  className="origin-top scale-[1.15] object-cover object-top"
                 />
               </div>
             </div>
@@ -117,7 +117,7 @@ export default function BrandingLabComingSoonPage() {
             <ol className="divide-y divide-[#111111]/10 border-y border-[#111111]/10">
               {STEPS.map((step) => (
                 <li key={step.number} className="flex gap-6 py-8">
-                  <span className="font-display text-4xl leading-none text-[#111111]/30">
+                  <span className="font-display text-4xl leading-none text-[#81D8D0]">
                     {step.number}
                   </span>
                   <div>
@@ -181,8 +181,12 @@ export default function BrandingLabComingSoonPage() {
                       <p className="text-sm text-white/50">{experiment.detail}</p>
                     </div>
                     <p
-                      className={`text-sm font-semibold uppercase tracking-wide ${
-                        experiment.state === 'locked' ? 'text-white/40' : 'text-[#81D8D0]'
+                      className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+                        experiment.state === 'done'
+                          ? 'border-[#81D8D0] bg-[#81D8D0] text-[#111111]'
+                          : experiment.state === 'next'
+                            ? 'border-[#81D8D0] text-[#81D8D0]'
+                            : 'border-white/20 text-white/40'
                       }`}
                     >
                       {experiment.status}

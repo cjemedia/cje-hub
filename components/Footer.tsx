@@ -6,19 +6,25 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#111111] text-white border-t border-white/10">
+    <footer className="bg-black font-body text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Image
-              src="/images/cje-logo.png"
-              alt="The CJE Experience"
-              width={200}
-              height={200}
-              quality={85}
-              className="h-auto w-[200px] brightness-0 invert"
-            />
+            <Link
+              href="/"
+              aria-label="The CJE Experience - Home"
+              className="group relative block h-24 w-[200px] max-w-full overflow-hidden rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              <Image
+                src="/images/cje-logo.png"
+                alt="The CJE Experience"
+                width={200}
+                height={200}
+                quality={85}
+                className="absolute left-1/2 top-1/2 h-auto w-[240px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain brightness-0 invert transition-opacity group-hover:opacity-80"
+              />
+            </Link>
             <p className="text-white/70 text-sm">
               Inspiring purpose-driven action through storytelling, speaking, and strategic visibility.
             </p>
@@ -26,12 +32,12 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg mb-4">Quick Links</h3>
+            <h3 className="font-display text-2xl uppercase tracking-[0.08em] text-white mb-4">Quick Links<span aria-hidden="true" className="mt-2 block h-0.5 w-10 bg-accent" /></h3>
             <ul className="space-y-2">
               <li>
                 <Link
                   href="/"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   Home
                 </Link>
@@ -39,7 +45,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   About
                 </Link>
@@ -47,7 +53,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/branding"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   CJE Media
                 </Link>
@@ -55,7 +61,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/experiences"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   CJE Experiences
                 </Link>
@@ -63,7 +69,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/speaking"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   Speaking
                 </Link>
@@ -71,7 +77,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/branding-lab"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   The Branding Lab
                 </Link>
@@ -79,7 +85,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/partnerships"
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
+                  className="rounded-sm text-white/70 hover:text-accent transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   Partnerships
                 </Link>
@@ -89,33 +95,33 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-lg mb-4">Contact</h3>
+            <h3 className="font-display text-2xl uppercase tracking-[0.08em] text-white mb-4">Contact<span aria-hidden="true" className="mt-2 block h-0.5 w-10 bg-accent" /></h3>
             <ul className="space-y-3">
-              <li className="flex items-center space-x-3 text-primary-white/70 text-sm">
+              <li className="flex items-center space-x-3 text-white/70 text-sm">
                 <Phone size={16} className="text-accent" />
                 <a
                   href="tel:7737278262"
-                  className="hover:text-primary-tiffany transition-colors"
+                  className="rounded-sm hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   (773) 727-8262
                 </a>
               </li>
-              <li className="flex items-center space-x-3 text-primary-white/70 text-sm">
+              <li className="flex items-center space-x-3 text-white/70 text-sm">
                 <Mail size={16} className="text-accent" />
                 <a
                   href="mailto:media@ciarajevans.com"
-                  className="hover:text-primary-tiffany transition-colors"
+                  className="rounded-sm hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   media@ciarajevans.com
                 </a>
               </li>
-              <li className="flex items-center space-x-3 text-primary-white/70 text-sm">
+              <li className="flex items-center space-x-3 text-white/70 text-sm">
                 <Globe size={16} className="text-accent" />
                 <a
                   href="https://www.ciarajevans.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-primary-tiffany transition-colors"
+                  className="rounded-sm hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   www.ciarajevans.com
                 </a>
@@ -126,7 +132,7 @@ export default function Footer() {
                 href="https://instagram.com/ciaraj.media"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/70 hover:text-accent transition-colors"
+                className="rounded-sm text-white/70 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
@@ -135,7 +141,7 @@ export default function Footer() {
                 href="https://linkedin.com/in/ciarajevans"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/70 hover:text-accent transition-colors"
+                className="rounded-sm text-white/70 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
@@ -148,14 +154,14 @@ export default function Footer() {
           <p>{`© ${currentYear} The CJE Experience. All rights reserved.`}</p>
           <Link
             href="/privacy"
-            className="text-white/70 hover:text-accent transition-colors"
+            className="rounded-sm text-white/70 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
             Privacy Policy
           </Link>
           <span className="text-white/30">•</span>
           <Link
             href="/terms"
-            className="text-white/70 hover:text-accent transition-colors"
+            className="rounded-sm text-white/70 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
             Terms of Service
           </Link>

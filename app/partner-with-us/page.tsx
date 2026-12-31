@@ -1,7 +1,14 @@
 import type { Metadata } from 'next'
+import { Great_Vibes } from 'next/font/google'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import PartnerForm, { type PartnerChoice } from '@/components/partner/PartnerForm'
+
+const script = Great_Vibes({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'Partner With Us | Ciara J. Evans',
@@ -53,15 +60,12 @@ export default function PartnerWithUsPage({
       <section className="bg-[#111111] pb-20 pt-40 sm:pt-48">
         <div className="section-max-width px-6">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#81D8D0]">
-            Sponsors &middot; Vendors &middot; Partners
+            Sponsors &middot; Vendors
           </p>
           <h1 className="font-display text-5xl uppercase tracking-wide text-white sm:text-6xl">
             Partner With Us
           </h1>
-          <p
-            className="mt-4 text-3xl text-[#bfe5ef] sm:text-4xl"
-            style={{ fontFamily: "'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive" }}
-          >
+          <p className={`${script.className} mt-4 text-5xl leading-tight text-[#81D8D0] sm:text-6xl`}>
             let&rsquo;s build the room together
           </p>
         </div>
@@ -73,9 +77,10 @@ export default function PartnerWithUsPage({
             Ways to Partner
           </h2>
           <ul className="mt-12 divide-y divide-[#111111]/10 border-y border-[#111111]/10">
-            {WAYS_TO_PARTNER.map((way) => (
+            {WAYS_TO_PARTNER.map((way, index) => (
               <li key={way.title} className="grid gap-2 py-6 sm:grid-cols-[240px_1fr] sm:gap-8">
-                <h3 className="font-display text-2xl uppercase tracking-wide text-[#111111]">
+                <h3 className="flex items-baseline gap-3 font-display text-2xl uppercase tracking-wide text-[#111111]">
+                  <span className="text-[#81D8D0]">0{index + 1}</span>
                   {way.title}
                 </h3>
                 <p className="max-w-3xl text-base leading-relaxed text-[#111111]/70">

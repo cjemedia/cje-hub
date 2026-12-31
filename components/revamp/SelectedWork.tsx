@@ -7,6 +7,20 @@ import type { PortfolioProject } from '@/lib/portfolio-data'
 import { getPortfolioProjects } from '@/lib/portfolio'
 import ProjectCard from './ProjectCard'
 
+/**
+ * Homepage teaser wording from the Dec 31 preview, where two cards run
+ * shorter than their Selected Work versions.
+ */
+const HOME_CARD_OVERRIDES: Record<string, Partial<PortfolioProject>> = {
+  'houston-holiday-pilates-experience': {
+    roleLine: 'Experience Curator · Liv Xclusive',
+  },
+  'nfl-hall-of-fame-college-career-event': {
+    name: 'College & Career Event',
+    roleLine: 'Speaker',
+  },
+}
+
 export default function SelectedWork() {
   const [projects, setProjects] = useState<PortfolioProject[]>([])
 
@@ -14,36 +28,30 @@ export default function SelectedWork() {
     getPortfolioProjects().then(setProjects)
   }, [])
 
-  // Four featured cards from the portfolio data (Southern Belle, Girl's
-  // Girls, Pilates, Hall of Fame, ordered by sort_order in the database).
-  // Girl's Girls falls back to the supplied logo only when the database
-  // row has no image yet, so an admin-set image always wins.
+  // Four featured cards: Southern Belle, Houston Holiday Pilates,
+  // Girl's Girls, and the Hall of Fame event, in portfolio order.
   const featured = projects
     .filter((p) => p.featuredOnHome)
     .slice(0, 4)
-    .map((p) =>
-      !p.imageUrl && /girl/i.test(`${p.slug} ${p.name}`)
-        ? { ...p, imageUrl: '/images/dec31/girls-girls-logo.jpg', imageAlt: p.imageAlt || p.name }
-        : p
-    )
+    .map((p) => ({ ...p, ...HOME_CARD_OVERRIDES[p.slug] }))
   if (featured.length === 0) return null
 
   return (
-    <section className="bg-[#F5F0E8] py-20 sm:py-28">
+    <section className="bg-[#F5F0E8] py-[clamp(64px,9vw,110px)]">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-[clamp(20px,5vw,72px)]">
-        <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#111111]">
+        <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold uppercase leading-[1.02] tracking-[0.01em] text-[#111111]">
           Good work speaks for itself.
         </h2>
-        <p className="mt-4 max-w-2xl text-lg font-light leading-[1.65] text-[#5c5c58]">
+        <p className="mt-[18px] max-w-[560px] text-[1.08rem] font-light leading-[1.65] text-[#5c5c58]">
           A look at a few brands, experiences, and conversations I&rsquo;ve had the opportunity
           to be part of.
         </p>
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+        <div className="mt-14 grid gap-7 md:grid-cols-2">
           {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard key={project.slug} project={project} variant="home" />
           ))}
         </div>
-        <div className="mt-12">
+        <div className="mt-11">
           <Link
             href="/work"
             className="inline-flex min-h-[46px] items-center gap-2 bg-[#111111] px-[30px] py-[17px] text-[0.8rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2a2a2a]"

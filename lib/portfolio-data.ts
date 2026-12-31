@@ -23,6 +23,8 @@ export interface PortfolioProject {
   name: string
   categories: PortfolioCategory[]
   role: string
+  /** Exact role line from the Dec 31 preview, when it differs from role/host/location. */
+  roleLine?: string
   host?: string
   location?: string
   description: string
@@ -51,9 +53,11 @@ export interface PortfolioProject {
  * before supabase/dec31-portfolio-update.sql is run. That SQL writes the
  * same values into the database to keep admin in sync. A metric set to
  * null clears the database metric; a field left out keeps the database
- * value (for example Core & Center, Activated by Ajani, Reset 713,
- * Houston Holiday Pilates, and NFL Hall of Fame artwork stays whatever
- * image_url the admin already holds).
+ * value (for example Core & Center, Activated by Ajani, and Reset 713
+ * artwork stays whatever image_url the admin already holds). Circle
+ * artwork uses the transparent / square-cropped assets already in the
+ * repo so every logo and flyer fills its circle edge to edge in
+ * ProjectCard, with per-slug scale and position there.
  */
 export interface Dec31Override {
   sortOrder: number
@@ -66,6 +70,8 @@ export interface Dec31Override {
   instagramUrl?: string
   instagramLabel?: string
   excludeFromWork?: boolean
+  roleLine?: string
+  description?: string
 }
 
 export const DEC31_OVERRIDES: Record<string, Dec31Override> = {
@@ -73,15 +79,17 @@ export const DEC31_OVERRIDES: Record<string, Dec31Override> = {
     sortOrder: 1,
     metric: { value: '3', label: 'Tour bookings within one week of website launch' },
     featuredOnHome: true,
-    imageUrl: '/portfolio/southern-belle-beach-venue-logo.png',
+    imageUrl: '/images/dec31/partners/southern-belle-beach-venue.png',
     imageKind: 'logo',
     externalUrl: 'https://www.southernbellebeachvenue.com',
     externalLabel: 'Visit site',
   },
   'houston-holiday-pilates-experience': {
     sortOrder: 2,
-    metric: { value: '48 Hours', label: 'Every spot filled for this free experience' },
+    metric: { value: '48', label: 'Hours, every spot filled for this free experience' },
     featuredOnHome: true,
+    imageUrl: '/portfolio/liv-xclusive-logo.jpg',
+    imageKind: 'logo',
     instagramUrl: 'https://www.instagram.com/reel/Dgu96Cnx5wb/',
     instagramLabel: 'Watch the Recap',
   },
@@ -94,31 +102,31 @@ export const DEC31_OVERRIDES: Record<string, Dec31Override> = {
     },
     featuredOnHome: true,
     imageUrl: '/portfolio/dec31/girls-girls-the-brand.jpg',
-    imageKind: 'flyer',
-    instagramUrl: 'https://www.instagram.com/girlsgirls.thebrand',
-    instagramLabel: '@girlsgirls.thebrand',
+    imageKind: 'logo',
+    instagramUrl: 'https://www.instagram.com/girlsgirls.thebrand/',
+    instagramLabel: 'Instagram',
   },
   'breathe-and-bloom': {
     sortOrder: 4,
-    metric: { value: '100%', label: 'Spots filled for this sold-out paid experience' },
+    metric: { value: '100%', label: 'Spots filled, sold-out paid experience' },
     featuredOnHome: false,
     imageUrl: '/portfolio/dec31/breathe-and-bloom.png',
     imageKind: 'flyer',
     instagramUrl: 'https://www.instagram.com/reel/DXJ-nCMjq2f/',
-    instagramLabel: 'Watch Recap',
+    instagramLabel: 'Watch the Recap',
   },
   'tight-squeeze-acai-bar': {
     sortOrder: 5,
     metric: null,
     featuredOnHome: false,
-    imageUrl: '/partners/tight-squeeze-acai-bar-logo.jpg',
+    imageUrl: '/images/dec31/partners/tight-squeeze.png',
     imageKind: 'logo',
   },
   'collective-realty-co': {
     sortOrder: 6,
     metric: null,
     featuredOnHome: false,
-    imageUrl: '/partners/collective-realty-co-logo.png',
+    imageUrl: '/images/dec31/partners/collective-realty-co.png',
     imageKind: 'logo',
   },
   'aligning-with-purpose': {
@@ -146,6 +154,8 @@ export const DEC31_OVERRIDES: Record<string, Dec31Override> = {
     sortOrder: 10,
     metric: { value: '400+', label: 'Students in attendance' },
     featuredOnHome: true,
+    imageUrl: '/portfolio/pro-football-hall-of-fame-logo.png',
+    imageKind: 'logo',
   },
   'the-collective-holiday-affair': {
     sortOrder: 11,
@@ -164,6 +174,9 @@ export const DEC31_OVERRIDES: Record<string, Dec31Override> = {
     imageUrl: '/portfolio/dec31/open-tabs.png',
     imageKind: 'flyer',
     excludeFromWork: true,
+    roleLine: 'Co-Founder · CTRL. ALT. CREATE.',
+    description:
+      'A CTRL. ALT. CREATE. coworking experience bringing creatives together to work, connect and build in community.',
   },
 }
 
@@ -178,9 +191,10 @@ export const DEC31_ADDED_PROJECTS: PortfolioProject[] = [
     slug: 'open-tabs',
     name: 'Open Tabs',
     categories: ['experiences'],
-    role: 'Co-Founder, CTRL. ALT. CREATE.',
+    role: 'Co-Founder',
+    roleLine: 'Co-Founder · CTRL. ALT. CREATE.',
     description:
-      'A coworking experience bringing creatives and entrepreneurs together to work, connect, and build in community.',
+      'A CTRL. ALT. CREATE. coworking experience bringing creatives together to work, connect and build in community.',
     imageUrl: '/portfolio/dec31/open-tabs.png',
     imageAlt: 'Open Tabs event artwork',
     imageKind: 'flyer',
@@ -206,5 +220,7 @@ export function applyDec31Override(project: PortfolioProject): PortfolioProject 
     instagramUrl: override.instagramUrl ?? project.instagramUrl,
     instagramLabel: override.instagramLabel ?? project.instagramLabel,
     excludeFromWork: override.excludeFromWork ?? project.excludeFromWork,
+    roleLine: override.roleLine ?? project.roleLine,
+    description: override.description ?? project.description,
   }
 }

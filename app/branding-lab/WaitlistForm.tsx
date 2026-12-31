@@ -122,6 +122,28 @@ export default function WaitlistForm() {
             <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]/50">Email</dt>
             <dd className="text-base text-[#111111]">{submitted.email.trim()}</dd>
           </div>
+          {submitted.phone.trim() ? (
+            <div className="flex flex-wrap justify-between gap-2 py-4">
+              <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]/50">Phone</dt>
+              <dd className="text-base text-[#111111]">{submitted.phone.trim()}</dd>
+            </div>
+          ) : null}
+          {submitted.instagram.trim() ? (
+            <div className="flex flex-wrap justify-between gap-2 py-4">
+              <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]/50">
+                Instagram
+              </dt>
+              <dd className="text-base text-[#111111]">{submitted.instagram.trim()}</dd>
+            </div>
+          ) : null}
+          {submitted.tiktok.trim() ? (
+            <div className="flex flex-wrap justify-between gap-2 py-4">
+              <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]/50">
+                TikTok
+              </dt>
+              <dd className="text-base text-[#111111]">{submitted.tiktok.trim()}</dd>
+            </div>
+          ) : null}
           {submitted.brandName.trim() ? (
             <div className="flex flex-wrap justify-between gap-2 py-4">
               <dt className="text-sm font-semibold uppercase tracking-wide text-[#111111]/50">
@@ -143,7 +165,7 @@ export default function WaitlistForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="bg-white p-8 sm:p-10">
+    <form onSubmit={handleSubmit} noValidate className="relative bg-white p-8 sm:p-10">
       <h2 className="font-display text-3xl uppercase tracking-wide text-[#111111] sm:text-4xl">
         Join the waitlist
       </h2>
@@ -247,21 +269,6 @@ export default function WaitlistForm() {
           />
         </div>
         <div>
-          <label htmlFor="waitlist-brand" className={labelClassName}>
-            Brand or business name{' '}
-            <span className="font-normal normal-case text-[#111111]/50">(optional)</span>
-          </label>
-          <input
-            id="waitlist-brand"
-            name="brandName"
-            type="text"
-            autoComplete="organization"
-            className={inputClassName}
-            value={form.brandName}
-            onChange={(event) => update('brandName', event.target.value)}
-          />
-        </div>
-        <div>
           <label htmlFor="waitlist-instagram" className={labelClassName}>
             Instagram <span className="font-normal normal-case text-[#111111]/50">(optional)</span>
           </label>
@@ -291,6 +298,21 @@ export default function WaitlistForm() {
             onChange={(event) => update('tiktok', event.target.value)}
           />
         </div>
+        <div>
+          <label htmlFor="waitlist-brand" className={labelClassName}>
+            Brand or business name{' '}
+            <span className="font-normal normal-case text-[#111111]/50">(optional)</span>
+          </label>
+          <input
+            id="waitlist-brand"
+            name="brandName"
+            type="text"
+            autoComplete="organization"
+            className={inputClassName}
+            value={form.brandName}
+            onChange={(event) => update('brandName', event.target.value)}
+          />
+        </div>
       </div>
 
       {submitError ? (
@@ -302,7 +324,7 @@ export default function WaitlistForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-[#111111] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#81D8D0] hover:text-[#111111] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {submitting ? 'Joining...' : 'Join the Waitlist'} <ArrowRight size={16} aria-hidden />
       </button>

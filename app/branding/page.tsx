@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import Button from '@/components/Button'
 import ImpactMetric from '@/components/revamp/ImpactMetric'
 import { ArrowRight, Globe, Megaphone, Sparkles, Target } from 'lucide-react'
 import Link from 'next/link'
@@ -24,7 +23,7 @@ export default function BrandingPage() {
     {
       icon: Globe,
       title: 'Custom Websites',
-      description: 'Custom websites designed around your brand, built to turn visitors into inquiries. Now booking a select number of projects.',
+      description: 'Premium custom websites designed around your brand, built to turn visitors into inquiries. Now booking a select number of projects.',
     },
     {
       icon: Target,
@@ -62,9 +61,9 @@ export default function BrandingPage() {
               Websites, branding, and social ads built for your vision
             </p>
             <div className="flex justify-center">
-              <a href="/booking?inquiry=true" className="border border-white text-white px-8 py-4 hover:bg-white/10 transition-colors text-center inline-flex items-center justify-center">
-                Contact Us
-              </a>
+              <Link href="/booking?inquiry=true" className="inline-flex items-center justify-center gap-2 bg-[#81D8D0] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-[#111111] transition-opacity hover:opacity-90">
+                Contact Us <ArrowRight size={16} aria-hidden />
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -96,7 +95,7 @@ export default function BrandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group bg-[#111111] p-8 transition-all duration-300 border border-white/10 hover:border-white/30"
+                className="group bg-[#111111] p-8 transition-all duration-300 border border-white/10 hover:border-[#81D8D0]/60"
               >
                 <div className="w-16 h-16 bg-[#81D8D0]/20 flex items-center justify-center mb-6 group-hover:bg-[#81D8D0]/30 transition-colors">
                   <service.icon size={32} className="text-[#81D8D0]" />
@@ -112,7 +111,7 @@ export default function BrandingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="mt-8 border border-[#81D8D0]/40 bg-[#111111] px-8 py-6 text-center"
+            className="mt-8 border border-[#81D8D0]/40 bg-[#81D8D0]/10 px-8 py-6 text-center"
           >
             <p className="font-display text-xl sm:text-2xl uppercase tracking-wide text-white">
               Marketing Professional Development Training for teams
@@ -144,13 +143,13 @@ export default function BrandingPage() {
             className="mx-auto max-w-4xl bg-[#F5F0E8] p-8 sm:p-12"
           >
             <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
-              <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border border-[#111111]/10 bg-white sm:h-40 sm:w-40">
+              <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-[#81D8D0] sm:h-40 sm:w-40">
                 <Image
-                  src="/portfolio/southern-belle-beach-venue-logo.png"
+                  src="/images/dec31/partners/southern-belle-beach-venue.png"
                   alt="Southern Belle Beach Venue logo"
                   fill
                   sizes="160px"
-                  className="object-contain p-4"
+                  className="object-cover"
                 />
               </div>
               <div>
@@ -176,7 +175,7 @@ export default function BrandingPage() {
           <div className="mt-12 text-center">
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 border border-white px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center gap-2 border border-white px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-[#81D8D0] hover:text-[#81D8D0]"
             >
               Explore Selected Work <ArrowRight size={16} aria-hidden />
             </Link>
@@ -239,10 +238,12 @@ export default function BrandingPage() {
             <p className="text-lg text-white/80 mb-8 leading-relaxed">
               Let&apos;s discuss your vision and create something extraordinary together.
             </p>
-            <Button href="/booking?type=website&inquiry=true" size="lg" className="btn-primary">
-              <span>Book a Consultation</span>
-              <ArrowRight className="ml-2" size={20} />
-            </Button>
+            <Link
+              href="/booking?type=website&inquiry=true"
+              className="inline-flex items-center gap-2 bg-[#81D8D0] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-[#111111] transition-opacity hover:opacity-90"
+            >
+              Book a Consultation <ArrowRight size={16} aria-hidden />
+            </Link>
           </motion.div>
         </div>
       </section>
